@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>December 2026 Cultural Publishing Calendar — VaarsaMH</title>
+  <meta name="description" content="VaarsaMH Cultural Content &amp; Publishing Calendar for December 2026 (Margashirsha Panchang festivals, Shorts &amp; Reels schedule)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#26183d" stroke="#ffb703" stroke-width="1.5"/>
+          <path d="M18 7C15 11.5 13 14.5 13 17.5C13 20.5 15.2 22.8 18 22.8C20.8 22.8 23 20.5 23 17.5C23 14.5 21 11.5 18 7Z" fill="#ffb703"/>
+          <path d="M10 24.5C12.5 26.8 15.1 28 18 28C20.9 28 23.5 26.8 26 24.5" stroke="#fb8500" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="brand-title">VaarsaMH • वारसा</span>
+          <span class="brand-sub">Marathi Cultural Heritage &amp; Content Studio</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="calendar.html" class="active">Cultural Calendar</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge-pill">📅 Cultural Publishing Calendar • मार्गशीर्ष १९४८ (Amanta Panchang)</div>
+      <h1>December 2026 — Cultural Topics &amp; Publish Calendar</h1>
+      <p>
+        Our month-by-month cultural roadmap tracking festival dates, Marathi Panchang tithis,
+        and scheduled YouTube Shorts &amp; Instagram Reels topics for <strong>@VaarsaMH</strong>.
+        Click any event on the calendar to inspect its topic, publish window, and hook.
+      </p>
+    </section>
+
+    <section class="stats-strip">
+      <div class="stat-box">
+        <div class="label">Active Month</div>
+        <div class="value">December 2026</div>
+        <div class="sub">Kartika Krishna → Margashirsha</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Cultural Events</div>
+        <div class="value">11 Publish Dates</div>
+        <div class="sub">2 Tentpoles • 5 Guruvar Touchpoints</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Next Scheduled Drop</div>
+        <div class="value">Dec 9 • 6:30 PM IST</div>
+        <div class="sub">मार्गशीर्ष गुरुवार — ५ गुरुवार विशेष योग</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Channels</div>
+        <div class="value">YT Shorts &amp; IG</div>
+        <div class="sub">@VaarsaMH • @vaarsamh</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filter-group" role="group" aria-label="Filter calendar events">
+        <button class="filter-pill active" onclick="setFilter('all', this)">All Events (11)</button>
+        <button class="filter-pill" onclick="setFilter('live', this)">Published &amp; Scheduled</button>
+        <button class="filter-pill" onclick="setFilter('tentpole', this)">Festival Tentpoles</button>
+        <button class="filter-pill" onclick="setFilter('series', this)">Margashirsha Guruvar</button>
+        <button class="filter-pill" onclick="setFilter('quick', this)">Quick Cultural Reels</button>
+      </div>
+      <div class="filter-group" role="group" aria-label="Switch calendar view">
+        <button class="filter-pill active" id="btnGridView" onclick="setView('grid')">Calendar Grid</button>
+        <button class="filter-pill" id="btnListView" onclick="setView('list')">List View</button>
+      </div>
+    </div>
+
+    <section class="calendar-shell" id="calendarShell">
+      <div class="calendar-head">
+        <h2>December 2026 (डिसेंबर २०२६)</h2>
+        <div class="legend">
+          <span class="legend-item"><span class="dot dot-published"></span>Published</span>
+          <span class="legend-item"><span class="dot dot-scheduled"></span>Scheduled</span>
+          <span class="legend-item"><span class="dot dot-tentpole"></span>Festival Tentpole</span>
+          <span class="legend-item"><span class="dot dot-series"></span>Guruvar Series</span>
+          <span class="legend-item"><span class="dot dot-quick"></span>Quick Reel</span>
+        </div>
+      </div>
+      <div class="weekdays">
+        <div class="weekday">Sun</div>
+        <div class="weekday">Mon</div>
+        <div class="weekday">Tue</div>
+        <div class="weekday">Wed</div>
+        <div class="weekday">Thu</div>
+        <div class="weekday">Fri</div>
+        <div class="weekday">Sat</div>
+      </div>
+      <div class="days-grid" id="daysGrid"></div>
+    </section>
+
+    <section class="agenda-list" id="agendaList"></section>
+  </main>
+
+  <div class="modal-backdrop" id="eventModal" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="status-badge" id="mStatus"></span>
+          <h2 id="mTitle" style="margin-top:8px; color:#fff;"></h2>
+        </div>
+        <button class="btn" style="padding:6px 12px;" onclick="closeModal()">Close</button>
+      </div>
+      <div class="modal-body-row"><strong>Date:</strong> <span id="mDate"></span></div>
+      <div class="modal-body-row"><strong>Publish Window:</strong> <span id="mPublish"></span></div>
+      <div class="modal-body-row"><strong>Panchang / Tithi:</strong> <span id="mTithi"></span></div>
+      <div class="modal-body-row"><strong>Platforms:</strong> <span id="mPlatforms"></span></div>
+      <div class="hook-box"><strong>Hook:</strong> <span id="mHook"></span></div>
+      <div class="modal-body-row"><strong>Topic &amp; Angle:</strong> <span id="mAngle"></span></div>
+      <div class="modal-body-row"><strong>Visual Direction:</strong> <span id="mVisuals"></span></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 VaarsaMH. Support: <a href="mailto:vaarsayoutube@gmail.com">vaarsayoutube@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="calendar.html">Cultural Calendar</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // December 2026 starts on Tuesday (index 2 in Sun=0..Sat=6) and has 31 days.
+    const YEAR = 2026;
+    const MONTH_INDEX = 11; // 0-indexed: 11 = December
+    const TODAY_DAY = 5;    // Dec 5, 2026
+
+    const CALENDAR_EVENTS = [
+      {
+        day: 4,
+        id: "utpanna-ekadashi",
+        category: "quick",
+        chipClass: "chip-quick",
+        status: "Planned / Quick Reel",
+        statusClass: "st-planned",
+        title: "उत्पत्ती एकादशी (Utpanna Ekadashi)",
+        shortLabel: "उत्पत्ती एकादशी",
+        dateText: "Dec 4, 2026 (Fri)",
+        publishWindow: "Dec 3 Evening / Dec 4 Morning",
+        tithi: "कार्तिक कृष्ण एकादशी (Amanta)",
+        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
+        hook: "दिवाळीनंतरची पहिली एकादशी का खास असते? जाणून घ्या उत्पत्ती एकादशीचे महत्त्व!",
+        angle: "Origin of Ekadashi Devi; spiritual bridge from Diwali to the holy month of Margashirsha.",
+        visuals: "Deep purple & gold palette, Vishnu Tulsi motif, 25–30 sec."
+      },
+      {
+        day: 5,
+        id: "margashirsha-teaser",
+        category: "series",
+        isLive: true,
+        chipClass: "chip-published",
+        status: "Published",
+        statusClass: "st-published",
+        title: "मार्गशीर्ष गुरुवार २०२६ — ५ गुरुवार विशेष योग!",
+        shortLabel: "IG Post: ५ गुरुवार विशेष योग",
+        dateText: "Dec 5, 2026 (Sat)",
+        publishWindow: "20:15 IST (Published)",
+        tithi: "मार्गशीर्ष पूर्वसंध्येची घोषणा",
+        platforms: "Instagram Image Post (@vaarsamh)",
+        hook: "मार्गशीर्ष महिना सुरू होतोय आणि यंदा तब्बल ५ गुरुवार आले आहेत! (१० डिसेंबर ते ७ जानेवारी)",
+        angle: "Announcement post teasing the 5-Thursday Margashirsha Mahalaxmi Vrat video series.",
+        visuals: "Festive graphic card with Kalash & gold typography."
+      },
+      {
+        day: 9,
+        id: "margashirsha-guruvar-launch",
+        category: "series",
+        isLive: true,
+        chipClass: "chip-scheduled",
+        status: "Scheduled (18:30 IST)",
+        statusClass: "st-scheduled",
+        title: "मार्गशीर्ष गुरुवार — महालक्ष्मी व्रत २०२६ (5-Part Series)",
+        shortLabel: "Reel: महालक्ष्मी व्रत (18:30)",
+        dateText: "Dec 9, 2026 (Wed)",
+        publishWindow: "Dec 9 at 18:30 IST (YouTube Scheduled + IG Ready)",
+        tithi: "मार्गशीर्ष शुक्ल प्रतिपदा (Guruvar Eve)",
+        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
+        hook: "मार्गशीर्ष महिना सुरू होतोय! या वर्षी ५ गुरुवार आहेत — जाणून घ्या घटस्थापना ते उद्यापन!",
+        angle: "5 Thursdays in 2026–27 Margashirsha (Dec 10 to Jan 7). Explains Kalash/Ghatsthapana, Rangoli, Naivedya, and weekly Vrat Katha.",
+        visuals: "Kalash, mango leaves, Lotus Pink (#F78FB3) & Gold (#FFB703), 37 sec."
+      },
+      {
+        day: 10,
+        id: "guruvar-1",
+        category: "series",
+        chipClass: "chip-series",
+        status: "Cultural Observance",
+        statusClass: "st-planned",
+        title: "मार्गशीर्ष पहिला गुरुवार — घटस्थापना",
+        shortLabel: "१ ला गुरुवार (घटस्थापना)",
+        dateText: "Dec 10, 2026 (Thu)",
+        publishWindow: "Morning Engagement Story / Reminder",
+        tithi: "मार्गशीर्ष शुक्ल प्रतिपदा / द्वितीया",
+        platforms: "YouTube Community • Instagram Stories",
+        hook: "आज मार्गशीर्ष पहिला गुरुवार! चौरंगावर कलश स्थापना आणि महालक्ष्मी पूजेची सुरुवात.",
+        angle: "First Thursday of Margashirsha: Ghatsthapana checklist & morning blessings.",
+        visuals: "Traditional Chaurang, Rangoli & Kalash setup."
+      },
+      {
+        day: 15,
+        id: "champa-shashthi",
+        category: "tentpole",
+        chipClass: "chip-tentpole",
+        status: "Must-Make Tentpole",
+        statusClass: "st-planned",
+        title: "चंपाषष्ठी (Champa Shashthi — खंडोबा उत्सव)",
+        shortLabel: "चंपाषष्ठी (खंडोबा उत्सव)",
+        dateText: "Dec 15, 2026 (Tue)",
+        publishWindow: "Dec 14 Evening / Dec 15 Morning",
+        tithi: "मार्गशीर्ष शुक्ल षष्ठी",
+        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
+        hook: "येळकोट येळकोट जय मल्हार! चंपाषष्ठीला वांग्याचं भरीत आणि भाकरीचा नैवेद्य का असतो?",
+        angle: "Story of Khandoba defeating Mani-Malla at Jejuri, Bhandara (turmeric) tradition, and Bharit-Bhakri Naivedya.",
+        visuals: "Turmeric Yellow (#FFB703) & Crimson (#EF476F)."
+      },
+      {
+        day: 17,
+        id: "guruvar-2",
+        category: "series",
+        chipClass: "chip-series",
+        status: "Series Episode 2",
+        statusClass: "st-planned",
+        title: "मार्गशीर्ष दुसरा गुरुवार — महालक्ष्मी व्रत कथा",
+        shortLabel: "२ रा गुरुवार (व्रत कथा)",
+        dateText: "Dec 17, 2026 (Thu)",
+        publishWindow: "Dec 16 Evening / Dec 17 Morning",
+        tithi: "मार्गशीर्ष शुक्ल अष्टमी",
+        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
+        hook: "मार्गशीर्ष दुसऱ्या गुरुवारी महालक्ष्मीची कथा का वाचतात? जाणून घ्या या व्रताचे फळ!",
+        angle: "Concise storytelling of the Mahalaxmi Vrat Katha and evening Aarti traditions.",
+        visuals: "Lotus Pink & Warm Diya Gold."
+      },
+      {
+        day: 20,
+        id: "gita-jayanti",
+        category: "quick",
+        chipClass: "chip-quick",
+        status: "Quick Reel",
+        statusClass: "st-planned",
+        title: "गीता जयंती व मोक्षदा एकादशी",
+        shortLabel: "गीता जयंती व मोक्षदा एकादशी",
+        dateText: "Dec 20, 2026 (Sun)",
+        publishWindow: "Dec 20 Morning",
+        tithi: "मार्गशीर्ष शुक्ल एकादशी",
+        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
+        hook: "ज्ञानेश्वरांच्या महाराष्ट्रात गीता जयंती का साजरी होते? एका मिनिटात समजून घ्या!",
+        angle: "Connecting Bhagavad Gita to Sant Dnyaneshwar's Dnyaneshwari — Marathi literary & spiritual pride.",
+        visuals: "Peacock feather blue & gold palette."
+      },
+      {
+        day: 23,
+        id: "datta-jayanti",
+        category: "tentpole",
+        chipClass: "chip-tentpole",
+        status: "Must-Make Tentpole",
+        statusClass: "st-planned",
+        title: "श्री दत्त जयंती (Shri Datta Jayanti)",
+        shortLabel: "श्री दत्त जयंती (पौर्णिमा)",
+        dateText: "Dec 23, 2026 (Wed)",
+        publishWindow: "Dec 22 Evening / Dec 23 Morning",
+        tithi: "मार्गशीर्ष पौर्णिमा",
+        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
+        hook: "अवधूत चिंतन श्री गुरुदेव दत्त! महाराष्ट्रातील ४ प्रमुख दत्त स्थाने कोणती?",
+        angle: "Birth of Lord Dattatreya (Trimurti) + virtual tour of Audumbar, Narsobawadi, Akkalkot, and Gangapur.",
+        visuals: "Sacred Saffron (#FB8500) & Sandalwood Gold (#FFD166)."
+      },
+      {
+        day: 24,
+        id: "guruvar-3",
+        category: "series",
+        chipClass: "chip-series",
+        status: "Series Episode 3",
+        statusClass: "st-planned",
+        title: "मार्गशीर्ष तिसरा गुरुवार — नैवेद्य व पूजा परंपरा",
+        shortLabel: "३ रा गुरुवार (नैवेद्य परंपरा)",
+        dateText: "Dec 24, 2026 (Thu)",
+        publishWindow: "Dec 23 Evening / Dec 24 Morning",
+        tithi: "मार्गशीर्ष कृष्ण प्रतिपदा",
+        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
+        hook: "मार्गशीर्ष गुरुवारी देवीला कोणता नैवेद्य दाखवला जातो आणि सवाष्ण पूजनाचे महत्त्व काय?",
+        angle: "Highlighting traditional Naivedya offerings, haldi-kunku, and community hospitality.",
+        visuals: "Saffron, Lotus Pink & Traditional Thali tones."
+      },
+      {
+        day: 26,
+        id: "sankashti-dec",
+        category: "quick",
+        chipClass: "chip-quick",
+        status: "Quick Reel",
+        statusClass: "st-planned",
+        title: "अखुरथ संकष्टी चतुर्थी",
+        shortLabel: "अखुरथ संकष्टी चतुर्थी",
+        dateText: "Dec 26, 2026 (Sat)",
+        publishWindow: "Dec 26 Morning",
+        tithi: "मार्गशीर्ष कृष्ण चतुर्थी",
+        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
+        hook: "वर्षाची शेवटची संकष्टी! अष्टविनायकापैकी तुमचं आवडतं मंदिर कोणतं?",
+        angle: "Year-end engagement reel featuring Maharashtra's sacred Ashtavinayak shrines.",
+        visuals: "Sindoor Orange (#FB8500) & Gold."
+      },
+      {
+        day: 31,
+        id: "guruvar-4-newyear",
+        category: "series",
+        chipClass: "chip-series",
+        status: "Series + 2027 Preview",
+        statusClass: "st-planned",
+        title: "चौथा गुरुवार + २०२७ नवे वर्ष सांस्कृतिक वेळापत्रक",
+        shortLabel: "४ था गुरुवार + २०२७ विशेष",
+        dateText: "Dec 31, 2026 (Thu)",
+        publishWindow: "Dec 31 Evening / Jan 1 Morning",
+        tithi: "मार्गशीर्ष कृष्ण अष्टमी",
+        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
+        hook: "२०२७ मध्ये मराठी सण कधी आहेत? पहा नव्या वर्षाचं महाराष्ट्राचं सांस्कृतिक वेळापत्रक!",
+        angle: "4th Margashirsha Guruvar + 2027 New Year bridge highlighting Sankranti (Jan 15), Shivjayanti, Gudhi Padwa, and Ashadhi Wari.",
+        visuals: "Festive confetti & Maharashtrian Saffron."
+      }
+    ];
+
+    let activeFilter = "all";
+    let activeView = "grid";
+
+    function matchesFilter(ev) {
+      if (activeFilter === "all") return true;
+      if (activeFilter === "live") return Boolean(ev.isLive);
+      return ev.category === activeFilter;
+    }
+
+    function renderCalendar() {
+      const daysGrid = document.getElementById("daysGrid");
+      const firstDayWeekday = new Date(YEAR, MONTH_INDEX, 1).getDay(); // 2 = Tue
+      const totalDays = new Date(YEAR, MONTH_INDEX + 1, 0).getDate(); // 31
+
+      let html = "";
+      for (let i = 0; i < firstDayWeekday; i++) {
+        html += `<div class="day-cell empty" aria-hidden="true"></div>`;
+      }
+
+      for (let day = 1; day <= totalDays; day++) {
+        const isToday = day === TODAY_DAY;
+        const dayEvents = CALENDAR_EVENTS.filter(ev => ev.day === day);
+        const chipsHtml = dayEvents.map(ev => {
+          const hiddenClass = matchesFilter(ev) ? "" : " hidden";
+          return `
+            <button class="event-chip ${ev.chipClass}${hiddenClass}" onclick="openModal('${ev.id}')">
+              <strong>${ev.shortLabel}</strong>
+              <span class="chip-meta">${ev.status}</span>
+            </button>
+          `;
+        }).join("");
+
+        html += `
+          <div class="day-cell${isToday ? " today" : ""}">
+            <div class="day-num-row">
+              <span class="day-num">${day}</span>
+              ${isToday ? `<span class="today-tag">Today</span>` : ""}
+            </div>
+            ${chipsHtml}
+          </div>
+        `;
+      }
+
+      const trailingEmpty = (7 - ((firstDayWeekday + totalDays) % 7)) % 7;
+      for (let i = 0; i < trailingEmpty; i++) {
+        html += `<div class="day-cell empty" aria-hidden="true"></div>`;
+      }
+
+      daysGrid.innerHTML = html;
+      renderAgendaList();
+    }
+
+    function renderAgendaList() {
+      const listEl = document.getElementById("agendaList");
+      listEl.innerHTML = CALENDAR_EVENTS.map(ev => {
+        const hiddenClass = matchesFilter(ev) ? "" : " hidden";
+        return `
+          <div class="agenda-item${hiddenClass}" onclick="openModal('${ev.id}')">
+            <div>
+              <span class="status-badge ${ev.statusClass}">${ev.status}</span>
+              <h3 style="margin-top:6px; color:#fff;">${ev.title}</h3>
+              <div style="color:var(--muted); font-size:0.86rem; margin-top:2px;">
+                ${ev.dateText} • ${ev.tithi}
+              </div>
+            </div>
+            <button class="btn" type="button">View Topic Details →</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setFilter(filter, btn) {
+      activeFilter = filter;
+      document.querySelectorAll(".toolbar .filter-group:first-child .filter-pill")
+        .forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCalendar();
+    }
+
+    function setView(view) {
+      activeView = view;
+      document.getElementById("btnGridView").classList.toggle("active", view === "grid");
+      document.getElementById("btnListView").classList.toggle("active", view === "list");
+      document.getElementById("calendarShell").classList.toggle("hidden", view !== "grid");
+      document.getElementById("agendaList").classList.toggle("active", view === "list");
+    }
+
+    function openModal(id) {
+      const ev = CALENDAR_EVENTS.find(e => e.id === id);
+      if (!ev) return;
+      const badge = document.getElementById("mStatus");
+      badge.textContent = ev.status;
+      badge.className = `status-badge ${ev.statusClass}`;
+      document.getElementById("mTitle").textContent = ev.title;
+      document.getElementById("mDate").textContent = ev.dateText;
+      document.getElementById("mPublish").textContent = ev.publishWindow;
+      document.getElementById("mTithi").textContent = ev.tithi;
+      document.getElementById("mPlatforms").textContent = ev.platforms;
+      document.getElementById("mHook").textContent = ev.hook;
+      document.getElementById("mAngle").textContent = ev.angle;
+      document.getElementById("mVisuals").textContent = ev.visuals;
+      document.getElementById("eventModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("eventModal").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    renderCalendar();
+  </script>
+</body>
+</html>
