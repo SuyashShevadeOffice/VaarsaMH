@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>December 2026 Cultural Publishing Calendar — VaarsaMH</title>
-  <meta name="description" content="VaarsaMH Cultural Content &amp; Publishing Calendar for December 2026 with smart IST scheduling, pre-video reminders, and GitHub ticket creation." />
+  <title>Cultural Publishing Calendar (Dec 2026 – Jan 2027) — VaarsaMH</title>
+  <meta name="description" content="VaarsaMH Cultural Content &amp; Publishing Calendar for December 2026 &amp; January 2027 with smart IST scheduling, pre-video reminders, and GitHub ticket creation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
@@ -35,7 +35,7 @@
   <main class="container">
     <section class="hero">
       <div class="badge-pill">📅 Cultural Publishing Calendar • 7-Day Production Lookahead • IST Cron Aligned</div>
-      <h1>December 2026 — Cultural Topics &amp; Publish Calendar</h1>
+      <h1>Cultural Topics &amp; Publish Calendar (Dec 2026 – Jan 2027)</h1>
       <p>
         Live roadmap synced from <code>calendar.json</code> for <strong>@VaarsaMH</strong> (YouTube Shorts) &amp;
         <strong>@vaarsamh</strong> (Instagram Reels &amp; Reminder Posts). Ritual/Parampara drops stay locked to
@@ -50,8 +50,8 @@
     <section class="stats-strip">
       <div class="stat-box">
         <div class="label">Active Month</div>
-        <div class="value">December 2026</div>
-        <div class="sub">Kartika Krishna → Margashirsha</div>
+        <div class="value" id="statActiveMonth">December 2026</div>
+        <div class="sub" id="statActivePanchang">Kartika Krishna → Margashirsha</div>
       </div>
       <div class="stat-box">
         <div class="label">Next 7 Days Window</div>
@@ -80,6 +80,10 @@
         <button class="filter-pill" onclick="setFilter('reminder', this)">Pre-Video Reminders</button>
         <button class="filter-pill" onclick="setFilter('quick', this)">Quick Reels</button>
       </div>
+      <div class="filter-group" role="group" aria-label="Switch month">
+        <button class="filter-pill active" id="btnMonthDec" onclick="setMonth(2026, 11, this)">Dec 2026</button>
+        <button class="filter-pill" id="btnMonthJan" onclick="setMonth(2027, 0, this)">Jan 2027</button>
+      </div>
       <div class="filter-group" role="group" aria-label="Switch calendar view">
         <button class="filter-pill active" id="btnGridView" onclick="setView('grid')">Calendar Grid</button>
         <button class="filter-pill" id="btnListView" onclick="setView('list')">List View</button>
@@ -88,7 +92,7 @@
 
     <section class="calendar-shell" id="calendarShell">
       <div class="calendar-head">
-        <h2>December 2026 (डिसेंबर २०२६)</h2>
+        <h2 id="calendarTitle">December 2026 (डिसेंबर २०२६)</h2>
         <div class="legend">
           <span class="legend-item"><span class="dot dot-published"></span>Published</span>
           <span class="legend-item"><span class="dot dot-scheduled"></span>Scheduled</span>
@@ -256,8 +260,20 @@
   </footer>
 
   <script>
-    const YEAR = 2026;
-    const MONTH_INDEX = 11; // December
+    let activeYear = 2026;
+    let activeMonthIndex = 11; // 11 = December, 0 = January
+    const MONTH_META = {
+      "2026-11": {
+        en: "December 2026",
+        heading: "December 2026 (डिसेंबर २०२६)",
+        panchang: "Kartika Krishna → Margashirsha"
+      },
+      "2027-0": {
+        en: "January 2027",
+        heading: "January 2027 (जानेवारी २०२७)",
+        panchang: "Margashirsha Krishna → Pausha"
+      }
+    };
     const REPO_SITE = "SuyashShevadeOffice/VaarsaMH";
     const FALLBACK_DATA = {
       scheduling_rules: {
@@ -322,19 +338,41 @@
       return ev.category === activeFilter;
     }
 
+    function getActiveMonthPrefix() {
+      return `${activeYear}-${String(activeMonthIndex + 1).padStart(2, "0")}`;
+    }
+
+    function setMonth(year, monthIndex, btn) {
+      activeYear = year;
+      activeMonthIndex = monthIndex;
+      document.querySelectorAll('[aria-label="Switch month"] .filter-pill')
+        .forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const meta = MONTH_META[`${year}-${monthIndex}`];
+      if (meta) {
+        document.getElementById("calendarTitle").textContent = meta.heading;
+        document.getElementById("statActiveMonth").textContent = meta.en;
+        document.getElementById("statActivePanchang").textContent = meta.panchang;
+      }
+      renderCalendar();
+    }
+
     function renderStats() {
-      const events = CALENDAR_DATA.events || [];
-      const next7 = events.filter(ev => isWithinNextDays(ev.publish_date || ev.date, 7));
+      const prefix = getActiveMonthPrefix();
+      const allEvents = CALENDAR_DATA.events || [];
+      const monthEvents = allEvents.filter(ev => (ev.publish_date || ev.date || "").startsWith(prefix));
+      const next7 = allEvents.filter(ev => isWithinNextDays(ev.publish_date || ev.date, 7));
       const pending7 = next7.filter(ev => ev.status === "planned").length;
       document.getElementById("statNext7").textContent = `${next7.length} Items (${pending7} To Prep)`;
-      document.getElementById("statTotal").textContent = `${events.length} Scheduled Slots`;
+      document.getElementById("statTotal").textContent = `${monthEvents.length} Scheduled Slots`;
     }
 
     function renderCalendar() {
       const daysGrid = document.getElementById("daysGrid");
-      const firstDayWeekday = new Date(YEAR, MONTH_INDEX, 1).getDay();
-      const totalDays = new Date(YEAR, MONTH_INDEX + 1, 0).getDate();
-      const todayDay = Number(getReferenceTodayStr().split("-")[2]);
+      const firstDayWeekday = new Date(activeYear, activeMonthIndex, 1).getDay();
+      const totalDays = new Date(activeYear, activeMonthIndex + 1, 0).getDate();
+      const todayStr = getReferenceTodayStr();
+      const prefix = getActiveMonthPrefix();
       const events = CALENDAR_DATA.events || [];
 
       let html = "";
@@ -343,8 +381,8 @@
       }
 
       for (let day = 1; day <= totalDays; day++) {
-        const dateKey = `2026-12-${String(day).padStart(2, "0")}`;
-        const isToday = day === todayDay;
+        const dateKey = `${prefix}-${String(day).padStart(2, "0")}`;
+        const isToday = dateKey === todayStr;
         const dayEvents = events
           .filter(ev => (ev.publish_date || ev.date) === dateKey)
           .sort((a, b) => (a.publish_time_ist || "").localeCompare(b.publish_time_ist || ""));
@@ -384,9 +422,12 @@
 
     function renderAgendaList() {
       const listEl = document.getElementById("agendaList");
-      const events = [...(CALENDAR_DATA.events || [])].sort((a, b) =>
-        `${a.publish_date}T${a.publish_time_ist}`.localeCompare(`${b.publish_date}T${b.publish_time_ist}`)
-      );
+      const prefix = getActiveMonthPrefix();
+      const events = [...(CALENDAR_DATA.events || [])]
+        .filter(ev => activeFilter === "next7" || (ev.publish_date || ev.date || "").startsWith(prefix))
+        .sort((a, b) =>
+          `${a.publish_date}T${a.publish_time_ist}`.localeCompare(`${b.publish_date}T${b.publish_time_ist}`)
+        );
 
       listEl.innerHTML = events.map(ev => {
         const hiddenClass = matchesFilter(ev) ? "" : " hidden";
