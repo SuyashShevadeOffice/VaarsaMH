@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>December 2026 Cultural Publishing Calendar — VaarsaMH</title>
-  <meta name="description" content="VaarsaMH Cultural Content &amp; Publishing Calendar for December 2026 (Margashirsha Panchang festivals, Shorts &amp; Reels schedule)." />
+  <meta name="description" content="VaarsaMH Cultural Content &amp; Publishing Calendar for December 2026 with smart IST scheduling, pre-video reminders, and GitHub ticket creation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
@@ -34,13 +34,17 @@
 
   <main class="container">
     <section class="hero">
-      <div class="badge-pill">📅 Cultural Publishing Calendar • मार्गशीर्ष १९४८ (Amanta Panchang)</div>
+      <div class="badge-pill">📅 Cultural Publishing Calendar • 7-Day Production Lookahead • IST Cron Aligned</div>
       <h1>December 2026 — Cultural Topics &amp; Publish Calendar</h1>
       <p>
-        Our month-by-month cultural roadmap tracking festival dates, Marathi Panchang tithis,
-        and scheduled YouTube Shorts &amp; Instagram Reels topics for <strong>@VaarsaMH</strong>.
-        Click any event on the calendar to inspect its topic, publish window, and hook.
+        Live roadmap synced from <code>calendar.json</code> for <strong>@VaarsaMH</strong> (YouTube Shorts) &amp;
+        <strong>@vaarsamh</strong> (Instagram Reels &amp; Reminder Posts). Ritual/Parampara drops stay locked to
+        accurate Tithi times, while flexible cultural explainers auto-space for peak engagement.
       </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" onclick="openTicketAssistant()">+ Add Event / Create Ticket</button>
+        <a class="btn" href="https://github.com/SuyashShevadeOffice/VaarsaMH/issues" target="_blank" rel="noopener noreferrer">View Open Event Tickets</a>
+      </div>
     </section>
 
     <section class="stats-strip">
@@ -50,29 +54,31 @@
         <div class="sub">Kartika Krishna → Margashirsha</div>
       </div>
       <div class="stat-box">
-        <div class="label">Cultural Events</div>
-        <div class="value">11 Publish Dates</div>
-        <div class="sub">2 Tentpoles • 5 Guruvar Touchpoints</div>
+        <div class="label">Next 7 Days Window</div>
+        <div class="value" id="statNext7">—</div>
+        <div class="sub">1-week prior production focus</div>
       </div>
       <div class="stat-box">
-        <div class="label">Next Scheduled Drop</div>
-        <div class="value">Dec 9 • 6:30 PM IST</div>
-        <div class="sub">मार्गशीर्ष गुरुवार — ५ गुरुवार विशेष योग</div>
+        <div class="label">Total Month Items</div>
+        <div class="value" id="statTotal">—</div>
+        <div class="sub">Reels + Pre-Video Reminders</div>
       </div>
       <div class="stat-box">
-        <div class="label">Channels</div>
-        <div class="value">YT Shorts &amp; IG</div>
-        <div class="sub">@VaarsaMH • @vaarsamh</div>
+        <div class="label">Cron Alignment</div>
+        <div class="value">:00 / :30 IST</div>
+        <div class="sub">Synced to 15-min UTC Actions</div>
       </div>
     </section>
 
     <div class="toolbar">
       <div class="filter-group" role="group" aria-label="Filter calendar events">
-        <button class="filter-pill active" onclick="setFilter('all', this)">All Events (11)</button>
+        <button class="filter-pill active" onclick="setFilter('all', this)">All Events</button>
+        <button class="filter-pill" onclick="setFilter('next7', this)">Next 7 Days</button>
         <button class="filter-pill" onclick="setFilter('live', this)">Published &amp; Scheduled</button>
-        <button class="filter-pill" onclick="setFilter('tentpole', this)">Festival Tentpoles</button>
-        <button class="filter-pill" onclick="setFilter('series', this)">Margashirsha Guruvar</button>
-        <button class="filter-pill" onclick="setFilter('quick', this)">Quick Cultural Reels</button>
+        <button class="filter-pill" onclick="setFilter('tentpole', this)">Tentpoles</button>
+        <button class="filter-pill" onclick="setFilter('series', this)">Guruvar Series</button>
+        <button class="filter-pill" onclick="setFilter('reminder', this)">Pre-Video Reminders</button>
+        <button class="filter-pill" onclick="setFilter('quick', this)">Quick Reels</button>
       </div>
       <div class="filter-group" role="group" aria-label="Switch calendar view">
         <button class="filter-pill active" id="btnGridView" onclick="setView('grid')">Calendar Grid</button>
@@ -86,8 +92,9 @@
         <div class="legend">
           <span class="legend-item"><span class="dot dot-published"></span>Published</span>
           <span class="legend-item"><span class="dot dot-scheduled"></span>Scheduled</span>
-          <span class="legend-item"><span class="dot dot-tentpole"></span>Festival Tentpole</span>
+          <span class="legend-item"><span class="dot dot-tentpole"></span>Tentpole</span>
           <span class="legend-item"><span class="dot dot-series"></span>Guruvar Series</span>
+          <span class="legend-item"><span class="dot dot-reminder"></span>Pre-Video Reminder</span>
           <span class="legend-item"><span class="dot dot-quick"></span>Quick Reel</span>
         </div>
       </div>
@@ -104,26 +111,137 @@
     </section>
 
     <section class="agenda-list" id="agendaList"></section>
+
+    <section class="thinking-strip" aria-label="Recommended AI Agent Thinking Levels">
+      <h3>Recommended AI Thinking Level per Workflow Step (Save Model Quota)</h3>
+      <div class="thinking-grid">
+        <div class="thinking-card">
+          <span class="lvl-badge lvl-low">Thinking: Low</span>
+          <strong>1. Calendar &amp; Ticket Check</strong>
+          Reads <code>calendar.json</code>, open GitHub tickets, and <code>queue/</code> for the next 7 days and lists topics.
+        </div>
+        <div class="thinking-card">
+          <span class="lvl-badge lvl-medium">Thinking: Medium</span>
+          <strong>2. Marathi Script &amp; Metadata</strong>
+          Drafts culturally accurate Marathi narration, captions, hooks, hashtags, and reminder posts. <em>(Use High for flagship tentpoles.)</em>
+        </div>
+        <div class="thinking-card">
+          <span class="lvl-badge lvl-high">Thinking: High</span>
+          <strong>3. Reel Build &amp; Visual QA</strong>
+          Asks Colab TTS URL, codes <code>shots.js</code> animation, aligns word cues, and inspects QA contact sheets.
+        </div>
+        <div class="thinking-card">
+          <span class="lvl-badge lvl-low">Thinking: Low</span>
+          <strong>4. Queue, Commit &amp; Sync</strong>
+          Writes <code>publish.json</code>, commits to <code>vaarsamh-autopublish</code>, and marks status in <code>calendar.json</code>.
+        </div>
+      </div>
+    </section>
   </main>
 
-  <div class="modal-backdrop" id="eventModal" onclick="closeModal()">
+  <!-- Event Details Modal -->
+  <div class="modal-backdrop" id="eventModal" onclick="closeModal('eventModal')">
     <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-header">
         <div>
           <span class="status-badge" id="mStatus"></span>
           <h2 id="mTitle" style="margin-top:8px; color:#fff;"></h2>
         </div>
-        <button class="btn" style="padding:6px 12px;" onclick="closeModal()">Close</button>
+        <button class="btn" style="padding:6px 12px;" type="button" onclick="closeModal('eventModal')">Close</button>
       </div>
-      <div class="modal-body-row"><strong>Date:</strong> <span id="mDate"></span></div>
-      <div class="modal-body-row"><strong>Publish Window:</strong> <span id="mPublish"></span></div>
+      <div class="modal-body-row"><strong>Publish Date &amp; Time (IST):</strong> <span id="mDate"></span></div>
+      <div class="modal-body-row"><strong>Timing Rule:</strong> <span id="mTimingMode"></span></div>
       <div class="modal-body-row"><strong>Panchang / Tithi:</strong> <span id="mTithi"></span></div>
       <div class="modal-body-row"><strong>Platforms:</strong> <span id="mPlatforms"></span></div>
+      <div class="modal-body-row" id="mReminderRow"><strong>Pre-Video Reminder:</strong> <span id="mReminder"></span></div>
       <div class="hook-box"><strong>Hook:</strong> <span id="mHook"></span></div>
       <div class="modal-body-row"><strong>Topic &amp; Angle:</strong> <span id="mAngle"></span></div>
       <div class="modal-body-row"><strong>Visual Direction:</strong> <span id="mVisuals"></span></div>
+      <div class="hero-actions" style="margin-top:16px;">
+        <button class="btn btn-primary" type="button" onclick="copyTopicPrompt()">Copy Antigravity Start Prompt</button>
+      </div>
     </div>
   </div>
+
+  <!-- Smart Event & Ticket Assistant Modal -->
+  <div class="modal-backdrop" id="ticketModal" onclick="closeModal('ticketModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="status-badge st-planned">Smart Event &amp; Ticket Assistant</span>
+          <h2 style="margin-top:8px; color:#fff;">Add Calendar Topic or Create GitHub Ticket</h2>
+        </div>
+        <button class="btn" style="padding:6px 12px;" type="button" onclick="closeModal('ticketModal')">Close</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.88rem; margin-bottom:10px;">
+        Enter your topic &amp; date below. The planner checks existing events on that day, keeps Ritual/Parampara
+        topics at their culturally right time, and spaces flexible topics for peak engagement.
+      </p>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="fTitle">Topic / Festival Title</label>
+          <input id="fTitle" type="text" placeholder="e.g. श्री खंडोबा चंपाषष्ठी विशेष" oninput="recomputeSlot()" />
+        </div>
+        <div class="form-field">
+          <label for="fDate">Target Date</label>
+          <input id="fDate" type="date" value="2026-12-12" onchange="recomputeSlot()" />
+        </div>
+        <div class="form-field">
+          <label for="fTimingMode">Timing Priority Rule</label>
+          <select id="fTimingMode" onchange="recomputeSlot()">
+            <option value="ritual_fixed">Ritual / Parampara (Fixed Tithi Time)</option>
+            <option value="flexible_cultural">Cultural / Explainer (Shiftable for Engagement)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="fCategory">Category</label>
+          <select id="fCategory" onchange="recomputeSlot()">
+            <option value="tentpole">Festival Tentpole</option>
+            <option value="series">Series Episode</option>
+            <option value="quick">Quick Cultural Reel</option>
+            <option value="reminder">Pre-Video Reminder Post</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="fPreferredTime">Preferred Time (IST, :00 or :30)</label>
+          <select id="fPreferredTime" onchange="recomputeSlot()">
+            <option value="auto">Auto-Pick Best Slot</option>
+            <option value="07:30">07:30 IST (Morning Puja / Vrat)</option>
+            <option value="12:30">12:30 IST (Midday Scroll)</option>
+            <option value="18:30">18:30 IST (Evening Peak)</option>
+            <option value="20:00">20:00 IST (Reminder / Night)</option>
+            <option value="20:30">20:30 IST (Night Family Scroll)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="fTithi">Tithi / Occasion Note</label>
+          <input id="fTithi" type="text" placeholder="e.g. मार्गशीर्ष शुक्ल तृतीया" oninput="recomputeSlot()" />
+        </div>
+      </div>
+
+      <div class="form-field" style="margin-bottom:10px;">
+        <label for="fNotes">Angle / Hook Notes</label>
+        <textarea id="fNotes" rows="2" placeholder="Key story angle, hook idea, or source link..." oninput="recomputeSlot()"></textarea>
+      </div>
+
+      <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.86rem; color:var(--text); cursor:pointer;">
+        <input type="checkbox" id="fAddReminder" checked onchange="recomputeSlot()" />
+        Also schedule a Pre-Video Reminder IG Post (1 day prior at 20:00 IST)
+      </label>
+
+      <div class="slot-recommendation" id="slotOutput"></div>
+      <pre class="code-preview" id="jsonOutput"></pre>
+
+      <div class="hero-actions" style="margin-top:14px;">
+        <button class="btn btn-primary" type="button" onclick="openGithubTicket()">Create GitHub Issue Ticket →</button>
+        <button class="btn" type="button" onclick="copyJsonSnippet()">Copy calendar.json Entry</button>
+        <button class="btn" type="button" onclick="copyAssistantPrompt()">Copy Antigravity Prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
 
   <footer>
     <div class="container footer-inner">
@@ -138,216 +256,86 @@
   </footer>
 
   <script>
-    // December 2026 starts on Tuesday (index 2 in Sun=0..Sat=6) and has 31 days.
     const YEAR = 2026;
-    const MONTH_INDEX = 11; // 0-indexed: 11 = December
-    const TODAY_DAY = 5;    // Dec 5, 2026
+    const MONTH_INDEX = 11; // December
+    const REPO_SITE = "SuyashShevadeOffice/VaarsaMH";
+    const FALLBACK_DATA = {
+      scheduling_rules: {
+        lookahead_days: 7,
+        engagement_slots_ist: ["18:30", "07:30", "12:30", "20:30"],
+        pre_reminder_default_ist: "20:00"
+      },
+      events: []
+    };
 
-    const CALENDAR_EVENTS = [
-      {
-        day: 4,
-        id: "utpanna-ekadashi",
-        category: "quick",
-        chipClass: "chip-quick",
-        status: "Planned / Quick Reel",
-        statusClass: "st-planned",
-        title: "उत्पत्ती एकादशी (Utpanna Ekadashi)",
-        shortLabel: "उत्पत्ती एकादशी",
-        dateText: "Dec 4, 2026 (Fri)",
-        publishWindow: "Dec 3 Evening / Dec 4 Morning",
-        tithi: "कार्तिक कृष्ण एकादशी (Amanta)",
-        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
-        hook: "दिवाळीनंतरची पहिली एकादशी का खास असते? जाणून घ्या उत्पत्ती एकादशीचे महत्त्व!",
-        angle: "Origin of Ekadashi Devi; spiritual bridge from Diwali to the holy month of Margashirsha.",
-        visuals: "Deep purple & gold palette, Vishnu Tulsi motif, 25–30 sec."
-      },
-      {
-        day: 5,
-        id: "margashirsha-teaser",
-        category: "series",
-        isLive: true,
-        chipClass: "chip-published",
-        status: "Published",
-        statusClass: "st-published",
-        title: "मार्गशीर्ष गुरुवार २०२६ — ५ गुरुवार विशेष योग!",
-        shortLabel: "IG Post: ५ गुरुवार विशेष योग",
-        dateText: "Dec 5, 2026 (Sat)",
-        publishWindow: "20:15 IST (Published)",
-        tithi: "मार्गशीर्ष पूर्वसंध्येची घोषणा",
-        platforms: "Instagram Image Post (@vaarsamh)",
-        hook: "मार्गशीर्ष महिना सुरू होतोय आणि यंदा तब्बल ५ गुरुवार आले आहेत! (१० डिसेंबर ते ७ जानेवारी)",
-        angle: "Announcement post teasing the 5-Thursday Margashirsha Mahalaxmi Vrat video series.",
-        visuals: "Festive graphic card with Kalash & gold typography."
-      },
-      {
-        day: 9,
-        id: "margashirsha-guruvar-launch",
-        category: "series",
-        isLive: true,
-        chipClass: "chip-scheduled",
-        status: "Scheduled (18:30 IST)",
-        statusClass: "st-scheduled",
-        title: "मार्गशीर्ष गुरुवार — महालक्ष्मी व्रत २०२६ (5-Part Series)",
-        shortLabel: "Reel: महालक्ष्मी व्रत (18:30)",
-        dateText: "Dec 9, 2026 (Wed)",
-        publishWindow: "Dec 9 at 18:30 IST (YouTube Scheduled + IG Ready)",
-        tithi: "मार्गशीर्ष शुक्ल प्रतिपदा (Guruvar Eve)",
-        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
-        hook: "मार्गशीर्ष महिना सुरू होतोय! या वर्षी ५ गुरुवार आहेत — जाणून घ्या घटस्थापना ते उद्यापन!",
-        angle: "5 Thursdays in 2026–27 Margashirsha (Dec 10 to Jan 7). Explains Kalash/Ghatsthapana, Rangoli, Naivedya, and weekly Vrat Katha.",
-        visuals: "Kalash, mango leaves, Lotus Pink (#F78FB3) & Gold (#FFB703), 37 sec."
-      },
-      {
-        day: 10,
-        id: "guruvar-1",
-        category: "series",
-        chipClass: "chip-series",
-        status: "Cultural Observance",
-        statusClass: "st-planned",
-        title: "मार्गशीर्ष पहिला गुरुवार — घटस्थापना",
-        shortLabel: "१ ला गुरुवार (घटस्थापना)",
-        dateText: "Dec 10, 2026 (Thu)",
-        publishWindow: "Morning Engagement Story / Reminder",
-        tithi: "मार्गशीर्ष शुक्ल प्रतिपदा / द्वितीया",
-        platforms: "YouTube Community • Instagram Stories",
-        hook: "आज मार्गशीर्ष पहिला गुरुवार! चौरंगावर कलश स्थापना आणि महालक्ष्मी पूजेची सुरुवात.",
-        angle: "First Thursday of Margashirsha: Ghatsthapana checklist & morning blessings.",
-        visuals: "Traditional Chaurang, Rangoli & Kalash setup."
-      },
-      {
-        day: 15,
-        id: "champa-shashthi",
-        category: "tentpole",
-        chipClass: "chip-tentpole",
-        status: "Must-Make Tentpole",
-        statusClass: "st-planned",
-        title: "चंपाषष्ठी (Champa Shashthi — खंडोबा उत्सव)",
-        shortLabel: "चंपाषष्ठी (खंडोबा उत्सव)",
-        dateText: "Dec 15, 2026 (Tue)",
-        publishWindow: "Dec 14 Evening / Dec 15 Morning",
-        tithi: "मार्गशीर्ष शुक्ल षष्ठी",
-        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
-        hook: "येळकोट येळकोट जय मल्हार! चंपाषष्ठीला वांग्याचं भरीत आणि भाकरीचा नैवेद्य का असतो?",
-        angle: "Story of Khandoba defeating Mani-Malla at Jejuri, Bhandara (turmeric) tradition, and Bharit-Bhakri Naivedya.",
-        visuals: "Turmeric Yellow (#FFB703) & Crimson (#EF476F)."
-      },
-      {
-        day: 17,
-        id: "guruvar-2",
-        category: "series",
-        chipClass: "chip-series",
-        status: "Series Episode 2",
-        statusClass: "st-planned",
-        title: "मार्गशीर्ष दुसरा गुरुवार — महालक्ष्मी व्रत कथा",
-        shortLabel: "२ रा गुरुवार (व्रत कथा)",
-        dateText: "Dec 17, 2026 (Thu)",
-        publishWindow: "Dec 16 Evening / Dec 17 Morning",
-        tithi: "मार्गशीर्ष शुक्ल अष्टमी",
-        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
-        hook: "मार्गशीर्ष दुसऱ्या गुरुवारी महालक्ष्मीची कथा का वाचतात? जाणून घ्या या व्रताचे फळ!",
-        angle: "Concise storytelling of the Mahalaxmi Vrat Katha and evening Aarti traditions.",
-        visuals: "Lotus Pink & Warm Diya Gold."
-      },
-      {
-        day: 20,
-        id: "gita-jayanti",
-        category: "quick",
-        chipClass: "chip-quick",
-        status: "Quick Reel",
-        statusClass: "st-planned",
-        title: "गीता जयंती व मोक्षदा एकादशी",
-        shortLabel: "गीता जयंती व मोक्षदा एकादशी",
-        dateText: "Dec 20, 2026 (Sun)",
-        publishWindow: "Dec 20 Morning",
-        tithi: "मार्गशीर्ष शुक्ल एकादशी",
-        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
-        hook: "ज्ञानेश्वरांच्या महाराष्ट्रात गीता जयंती का साजरी होते? एका मिनिटात समजून घ्या!",
-        angle: "Connecting Bhagavad Gita to Sant Dnyaneshwar's Dnyaneshwari — Marathi literary & spiritual pride.",
-        visuals: "Peacock feather blue & gold palette."
-      },
-      {
-        day: 23,
-        id: "datta-jayanti",
-        category: "tentpole",
-        chipClass: "chip-tentpole",
-        status: "Must-Make Tentpole",
-        statusClass: "st-planned",
-        title: "श्री दत्त जयंती (Shri Datta Jayanti)",
-        shortLabel: "श्री दत्त जयंती (पौर्णिमा)",
-        dateText: "Dec 23, 2026 (Wed)",
-        publishWindow: "Dec 22 Evening / Dec 23 Morning",
-        tithi: "मार्गशीर्ष पौर्णिमा",
-        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
-        hook: "अवधूत चिंतन श्री गुरुदेव दत्त! महाराष्ट्रातील ४ प्रमुख दत्त स्थाने कोणती?",
-        angle: "Birth of Lord Dattatreya (Trimurti) + virtual tour of Audumbar, Narsobawadi, Akkalkot, and Gangapur.",
-        visuals: "Sacred Saffron (#FB8500) & Sandalwood Gold (#FFD166)."
-      },
-      {
-        day: 24,
-        id: "guruvar-3",
-        category: "series",
-        chipClass: "chip-series",
-        status: "Series Episode 3",
-        statusClass: "st-planned",
-        title: "मार्गशीर्ष तिसरा गुरुवार — नैवेद्य व पूजा परंपरा",
-        shortLabel: "३ रा गुरुवार (नैवेद्य परंपरा)",
-        dateText: "Dec 24, 2026 (Thu)",
-        publishWindow: "Dec 23 Evening / Dec 24 Morning",
-        tithi: "मार्गशीर्ष कृष्ण प्रतिपदा",
-        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
-        hook: "मार्गशीर्ष गुरुवारी देवीला कोणता नैवेद्य दाखवला जातो आणि सवाष्ण पूजनाचे महत्त्व काय?",
-        angle: "Highlighting traditional Naivedya offerings, haldi-kunku, and community hospitality.",
-        visuals: "Saffron, Lotus Pink & Traditional Thali tones."
-      },
-      {
-        day: 26,
-        id: "sankashti-dec",
-        category: "quick",
-        chipClass: "chip-quick",
-        status: "Quick Reel",
-        statusClass: "st-planned",
-        title: "अखुरथ संकष्टी चतुर्थी",
-        shortLabel: "अखुरथ संकष्टी चतुर्थी",
-        dateText: "Dec 26, 2026 (Sat)",
-        publishWindow: "Dec 26 Morning",
-        tithi: "मार्गशीर्ष कृष्ण चतुर्थी",
-        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
-        hook: "वर्षाची शेवटची संकष्टी! अष्टविनायकापैकी तुमचं आवडतं मंदिर कोणतं?",
-        angle: "Year-end engagement reel featuring Maharashtra's sacred Ashtavinayak shrines.",
-        visuals: "Sindoor Orange (#FB8500) & Gold."
-      },
-      {
-        day: 31,
-        id: "guruvar-4-newyear",
-        category: "series",
-        chipClass: "chip-series",
-        status: "Series + 2027 Preview",
-        statusClass: "st-planned",
-        title: "चौथा गुरुवार + २०२७ नवे वर्ष सांस्कृतिक वेळापत्रक",
-        shortLabel: "४ था गुरुवार + २०२७ विशेष",
-        dateText: "Dec 31, 2026 (Thu)",
-        publishWindow: "Dec 31 Evening / Jan 1 Morning",
-        tithi: "मार्गशीर्ष कृष्ण अष्टमी",
-        platforms: "YouTube Shorts (@VaarsaMH) • Instagram Reels (@vaarsamh)",
-        hook: "२०२७ मध्ये मराठी सण कधी आहेत? पहा नव्या वर्षाचं महाराष्ट्राचं सांस्कृतिक वेळापत्रक!",
-        angle: "4th Margashirsha Guruvar + 2027 New Year bridge highlighting Sankranti (Jan 15), Shivjayanti, Gudhi Padwa, and Ashadhi Wari.",
-        visuals: "Festive confetti & Maharashtrian Saffron."
-      }
-    ];
-
+    let CALENDAR_DATA = FALLBACK_DATA;
     let activeFilter = "all";
-    let activeView = "grid";
+    let selectedEvent = null;
+
+    function getReferenceTodayStr() {
+      // Use real local date if in Dec 2026, otherwise default to 2026-12-05 for Dec preview
+      const now = new Date();
+      if (now.getFullYear() === 2026 && now.getMonth() === 11) {
+        const d = String(now.getDate()).padStart(2, "0");
+        return `2026-12-${d}`;
+      }
+      return "2026-12-05";
+    }
+
+    function isWithinNextDays(dateStr, days) {
+      const ref = new Date(getReferenceTodayStr() + "T00:00:00+05:30");
+      const target = new Date(dateStr + "T00:00:00+05:30");
+      const diffDays = (target - ref) / (1000 * 60 * 60 * 24);
+      return diffDays >= 0 && diffDays <= days;
+    }
+
+    function getChipClass(ev) {
+      if (ev.status === "published") return "chip-published";
+      if (ev.status === "scheduled") return "chip-scheduled";
+      if (ev.category === "reminder") return "chip-reminder";
+      if (ev.category === "tentpole") return "chip-tentpole";
+      if (ev.category === "series") return "chip-series";
+      return "chip-quick";
+    }
+
+    function getStatusBadge(ev) {
+      if (ev.status === "published") return { text: "Published", cls: "st-published" };
+      if (ev.status === "scheduled") return { text: `Scheduled • ${ev.publish_time_ist} IST`, cls: "st-scheduled" };
+      if (ev.category === "reminder") return { text: `Pre-Video Reminder • ${ev.publish_time_ist} IST`, cls: "st-reminder" };
+      return { text: `${ev.priority} • ${ev.publish_time_ist} IST`, cls: "st-planned" };
+    }
+
+    function formatPlatforms(list) {
+      const map = {
+        youtube_shorts: "YouTube Shorts (@VaarsaMH)",
+        instagram_reels: "Instagram Reels (@vaarsamh)",
+        instagram_image: "Instagram Image Post (@vaarsamh)",
+        youtube_community: "YouTube Community (@VaarsaMH)"
+      };
+      return (list || []).map(k => map[k] || k).join(" • ");
+    }
 
     function matchesFilter(ev) {
       if (activeFilter === "all") return true;
-      if (activeFilter === "live") return Boolean(ev.isLive);
+      if (activeFilter === "next7") return isWithinNextDays(ev.publish_date || ev.date, 7);
+      if (activeFilter === "live") return ev.status === "published" || ev.status === "scheduled";
       return ev.category === activeFilter;
+    }
+
+    function renderStats() {
+      const events = CALENDAR_DATA.events || [];
+      const next7 = events.filter(ev => isWithinNextDays(ev.publish_date || ev.date, 7));
+      const pending7 = next7.filter(ev => ev.status === "planned").length;
+      document.getElementById("statNext7").textContent = `${next7.length} Items (${pending7} To Prep)`;
+      document.getElementById("statTotal").textContent = `${events.length} Scheduled Slots`;
     }
 
     function renderCalendar() {
       const daysGrid = document.getElementById("daysGrid");
-      const firstDayWeekday = new Date(YEAR, MONTH_INDEX, 1).getDay(); // 2 = Tue
-      const totalDays = new Date(YEAR, MONTH_INDEX + 1, 0).getDate(); // 31
+      const firstDayWeekday = new Date(YEAR, MONTH_INDEX, 1).getDay();
+      const totalDays = new Date(YEAR, MONTH_INDEX + 1, 0).getDate();
+      const todayDay = Number(getReferenceTodayStr().split("-")[2]);
+      const events = CALENDAR_DATA.events || [];
 
       let html = "";
       for (let i = 0; i < firstDayWeekday; i++) {
@@ -355,14 +343,20 @@
       }
 
       for (let day = 1; day <= totalDays; day++) {
-        const isToday = day === TODAY_DAY;
-        const dayEvents = CALENDAR_EVENTS.filter(ev => ev.day === day);
+        const dateKey = `2026-12-${String(day).padStart(2, "0")}`;
+        const isToday = day === todayDay;
+        const dayEvents = events
+          .filter(ev => (ev.publish_date || ev.date) === dateKey)
+          .sort((a, b) => (a.publish_time_ist || "").localeCompare(b.publish_time_ist || ""));
+
         const chipsHtml = dayEvents.map(ev => {
           const hiddenClass = matchesFilter(ev) ? "" : " hidden";
+          const chipClass = getChipClass(ev);
+          const lockIcon = ev.timing_mode === "ritual_fixed" ? "🔒" : "🕒";
           return `
-            <button class="event-chip ${ev.chipClass}${hiddenClass}" onclick="openModal('${ev.id}')">
-              <strong>${ev.shortLabel}</strong>
-              <span class="chip-meta">${ev.status}</span>
+            <button class="event-chip ${chipClass}${hiddenClass}" onclick="openEventModal('${ev.id}')">
+              <strong>${ev.short_label}</strong>
+              <span class="chip-meta">${lockIcon} ${ev.publish_time_ist} IST • ${ev.status}</span>
             </button>
           `;
         }).join("");
@@ -385,22 +379,29 @@
 
       daysGrid.innerHTML = html;
       renderAgendaList();
+      renderStats();
     }
 
     function renderAgendaList() {
       const listEl = document.getElementById("agendaList");
-      listEl.innerHTML = CALENDAR_EVENTS.map(ev => {
+      const events = [...(CALENDAR_DATA.events || [])].sort((a, b) =>
+        `${a.publish_date}T${a.publish_time_ist}`.localeCompare(`${b.publish_date}T${b.publish_time_ist}`)
+      );
+
+      listEl.innerHTML = events.map(ev => {
         const hiddenClass = matchesFilter(ev) ? "" : " hidden";
+        const badge = getStatusBadge(ev);
+        const modeText = ev.timing_mode === "ritual_fixed" ? "Ritual/Parampara Fixed" : "Flexible Engagement Slot";
         return `
-          <div class="agenda-item${hiddenClass}" onclick="openModal('${ev.id}')">
+          <div class="agenda-item${hiddenClass}" onclick="openEventModal('${ev.id}')">
             <div>
-              <span class="status-badge ${ev.statusClass}">${ev.status}</span>
+              <span class="status-badge ${badge.cls}">${badge.text}</span>
               <h3 style="margin-top:6px; color:#fff;">${ev.title}</h3>
               <div style="color:var(--muted); font-size:0.86rem; margin-top:2px;">
-                ${ev.dateText} • ${ev.tithi}
+                ${ev.publish_date} • ${ev.publish_time_ist} IST (${modeText}) • ${ev.tithi}
               </div>
             </div>
-            <button class="btn" type="button">View Topic Details →</button>
+            <button class="btn" type="button">Inspect Topic →</button>
           </div>
         `;
       }).join("");
@@ -415,39 +416,249 @@
     }
 
     function setView(view) {
-      activeView = view;
       document.getElementById("btnGridView").classList.toggle("active", view === "grid");
       document.getElementById("btnListView").classList.toggle("active", view === "list");
       document.getElementById("calendarShell").classList.toggle("hidden", view !== "grid");
       document.getElementById("agendaList").classList.toggle("active", view === "list");
     }
 
-    function openModal(id) {
-      const ev = CALENDAR_EVENTS.find(e => e.id === id);
+    function openEventModal(id) {
+      const ev = (CALENDAR_DATA.events || []).find(e => e.id === id);
       if (!ev) return;
-      const badge = document.getElementById("mStatus");
-      badge.textContent = ev.status;
-      badge.className = `status-badge ${ev.statusClass}`;
+      selectedEvent = ev;
+      const badge = getStatusBadge(ev);
+      const mBadge = document.getElementById("mStatus");
+      mBadge.textContent = badge.text;
+      mBadge.className = `status-badge ${badge.cls}`;
       document.getElementById("mTitle").textContent = ev.title;
-      document.getElementById("mDate").textContent = ev.dateText;
-      document.getElementById("mPublish").textContent = ev.publishWindow;
-      document.getElementById("mTithi").textContent = ev.tithi;
-      document.getElementById("mPlatforms").textContent = ev.platforms;
-      document.getElementById("mHook").textContent = ev.hook;
-      document.getElementById("mAngle").textContent = ev.angle;
-      document.getElementById("mVisuals").textContent = ev.visuals;
+      document.getElementById("mDate").textContent = `${ev.publish_date} at ${ev.publish_time_ist} IST`;
+      document.getElementById("mTimingMode").textContent =
+        ev.timing_mode === "ritual_fixed"
+          ? "Ritual / Parampara Fixed (keep anchored to Tithi time)"
+          : "Flexible Cultural Slot (can shift to avoid same-day overlap)";
+      document.getElementById("mTithi").textContent = ev.tithi || "—";
+      document.getElementById("mPlatforms").textContent = formatPlatforms(ev.platforms);
+      const remRow = document.getElementById("mReminderRow");
+      if (ev.pre_reminder && ev.pre_reminder.enabled) {
+        remRow.style.display = "block";
+        document.getElementById("mReminder").textContent =
+          `${ev.pre_reminder.date} at ${ev.pre_reminder.time_ist} IST (${ev.pre_reminder.status})`;
+      } else {
+        remRow.style.display = "none";
+      }
+      document.getElementById("mHook").textContent = ev.hook || "—";
+      document.getElementById("mAngle").textContent = ev.angle || "—";
+      document.getElementById("mVisuals").textContent = ev.visuals || "—";
       document.getElementById("eventModal").classList.add("open");
     }
 
-    function closeModal() {
-      document.getElementById("eventModal").classList.remove("open");
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openTicketAssistant() {
+      recomputeSlot();
+      document.getElementById("ticketModal").classList.add("open");
+    }
+
+    function toMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function pickBestSlot(dateStr, timingMode, category, preferred) {
+      const eventsOnDay = (CALENDAR_DATA.events || []).filter(e => (e.publish_date || e.date) === dateStr);
+      const usedMins = eventsOnDay.map(e => toMinutes(e.publish_time_ist || "18:30"));
+
+      if (preferred !== "auto") {
+        const clash = eventsOnDay.find(e => Math.abs(toMinutes(e.publish_time_ist) - toMinutes(preferred)) < 240);
+        return {
+          slot: preferred,
+          eventsOnDay,
+          note: clash
+            ? `Note: "${clash.short_label}" is at ${clash.publish_time_ist} IST. Kept ${preferred} IST as requested.`
+            : `Clean slot at ${preferred} IST (aligned to GitHub Actions 15-min UTC cron).`
+        };
+      }
+
+      if (category === "reminder") {
+        const slot = usedMins.some(m => Math.abs(m - toMinutes("20:00")) < 120) ? "20:30" : "20:00";
+        return { slot, eventsOnDay, note: `Pre-video reminder assigned to ${slot} IST.` };
+      }
+
+      if (timingMode === "ritual_fixed") {
+        const ritualDefault = "07:30";
+        const clash = eventsOnDay.find(e => Math.abs(toMinutes(e.publish_time_ist) - toMinutes(ritualDefault)) < 180);
+        return {
+          slot: ritualDefault,
+          eventsOnDay,
+          note: clash
+            ? `Ritual/Parampara anchored at ${ritualDefault} IST. Shift flexible post "${clash.short_label}" if needed.`
+            : `Ritual/Parampara locked at ${ritualDefault} IST (morning Puja/Vrat window, :30 aligned).`
+        };
+      }
+
+      // Flexible cultural topic: find slot with >= 4h gap from existing events
+      const candidates = ["18:30", "12:30", "20:30", "07:30"];
+      for (const c of candidates) {
+        const cm = toMinutes(c);
+        if (usedMins.every(u => Math.abs(u - cm) >= 240)) {
+          return {
+            slot: c,
+            eventsOnDay,
+            note: eventsOnDay.length
+              ? `Same-day spacing applied (${eventsOnDay.length} existing event(s)): shifted to ${c} IST for clean engagement gap.`
+              : `Peak engagement slot selected: ${c} IST (aligned to 15-min UTC cron).`
+          };
+        }
+      }
+      return {
+        slot: "20:30",
+        eventsOnDay,
+        note: "Day is busy (3+ posts). Consider moving this flexible topic to an adjacent day or 20:30 IST."
+      };
+    }
+
+    function slugify(str) {
+      return (str || "custom-topic")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "custom-topic";
+    }
+
+    function buildTicketPayload() {
+      const title = document.getElementById("fTitle").value.trim() || "New Cultural Topic";
+      const dateStr = document.getElementById("fDate").value || "2026-12-12";
+      const timingMode = document.getElementById("fTimingMode").value;
+      const category = document.getElementById("fCategory").value;
+      const preferred = document.getElementById("fPreferredTime").value;
+      const tithi = document.getElementById("fTithi").value.trim() || "Cultural / Special Topic";
+      const notes = document.getElementById("fNotes").value.trim() || "TBD";
+      const addReminder = document.getElementById("fAddReminder").checked && category !== "reminder";
+
+      const picked = pickBestSlot(dateStr, timingMode, category, preferred);
+
+      let reminderObj = null;
+      if (addReminder) {
+        const d = new Date(dateStr + "T00:00:00+05:30");
+        d.setDate(d.getDate() - 1);
+        const rDate = d.toISOString().slice(0, 10);
+        reminderObj = {
+          enabled: true,
+          date: rDate,
+          time_ist: "20:00",
+          status: "planned"
+        };
+      }
+
+      const entry = {
+        id: `${slugify(title)}-${dateStr}`,
+        date: dateStr,
+        publish_date: dateStr,
+        publish_time_ist: picked.slot,
+        timing_mode: timingMode,
+        category,
+        status: "planned",
+        priority: category === "tentpole" ? "Must-Make Tentpole" : (category === "reminder" ? "Pre-Video Reminder" : "Planned Reel"),
+        title,
+        short_label: title.slice(0, 28),
+        tithi,
+        platforms: category === "reminder" ? ["instagram_image"] : ["youtube_shorts", "instagram_reels"],
+        hook: notes,
+        angle: notes,
+        visuals: "VaarsaMH Heritage Theme",
+        queue_slug: null,
+        pre_reminder: reminderObj
+      };
+
+      return { entry, picked };
+    }
+
+    function recomputeSlot() {
+      const { entry, picked } = buildTicketPayload();
+      const remLine = entry.pre_reminder
+        ? `<br><strong>Pre-Video Reminder:</strong> ${entry.pre_reminder.date} at ${entry.pre_reminder.time_ist} IST (IG Image Post)`
+        : "";
+      document.getElementById("slotOutput").innerHTML =
+        `<strong>Recommended Publish Slot:</strong> ${entry.publish_date} at <strong>${entry.publish_time_ist} IST</strong><br>` +
+        `<span>${picked.note}</span>${remLine}`;
+      document.getElementById("jsonOutput").textContent = JSON.stringify(entry, null, 2);
+    }
+
+    function openGithubTicket() {
+      const { entry } = buildTicketPayload();
+      const title = encodeURIComponent(`[Calendar Event] ${entry.publish_date} ${entry.publish_time_ist} IST — ${entry.title}`);
+      const body = encodeURIComponent(
+        `### VaarsaMH Calendar Event Ticket\n\n` +
+        `- **Title:** ${entry.title}\n` +
+        `- **Date & Time (IST):** ${entry.publish_date} ${entry.publish_time_ist}\n` +
+        `- **Timing Rule:** ${entry.timing_mode}\n` +
+        `- **Category:** ${entry.category}\n` +
+        `- **Tithi / Occasion:** ${entry.tithi}\n` +
+        `- **Pre-Video Reminder:** ${entry.pre_reminder ? `${entry.pre_reminder.date} at ${entry.pre_reminder.time_ist} IST` : "None"}\n` +
+        `- **Notes:** ${entry.angle}\n\n` +
+        `\`\`\`json\n${JSON.stringify(entry, null, 2)}\n\`\`\``
+      );
+      window.open(
+        `https://github.com/${REPO_SITE}/issues/new?labels=calendar-event&title=${title}&body=${body}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    }
+
+    function copyJsonSnippet() {
+      const { entry } = buildTicketPayload();
+      navigator.clipboard.writeText(JSON.stringify(entry, null, 2));
+      showToast("calendar.json entry copied!");
+    }
+
+    function copyAssistantPrompt() {
+      const { entry } = buildTicketPayload();
+      const prompt =
+        `[Recommended Thinking: Low -> Medium] Add this event to VaarsaMH calendar.json and prepare it 1 week prior:\n` +
+        `Title: ${entry.title} | Date: ${entry.publish_date} ${entry.publish_time_ist} IST (${entry.timing_mode}) | ` +
+        `Tithi: ${entry.tithi} | Notes: ${entry.angle}`;
+      navigator.clipboard.writeText(prompt);
+      showToast("Antigravity prompt copied!");
+    }
+
+    function copyTopicPrompt() {
+      if (!selectedEvent) return;
+      const prompt =
+        `Use faceless-shorts skill for VaarsaMH topic "${selectedEvent.title}" ` +
+        `(${selectedEvent.publish_date} ${selectedEvent.publish_time_ist} IST). ` +
+        `Start at Step 2 (script & metadata confirmation) using Medium thinking.`;
+      navigator.clipboard.writeText(prompt);
+      showToast("Topic prompt copied! Paste into chat.");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => (t.style.display = "none"), 2600);
     }
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") {
+        closeModal("eventModal");
+        closeModal("ticketModal");
+      }
     });
 
-    renderCalendar();
+    async function init() {
+      try {
+        const res = await fetch("calendar.json", { cache: "no-store" });
+        if (res.ok) {
+          CALENDAR_DATA = await res.json();
+        }
+      } catch (err) {
+        console.warn("Could not fetch calendar.json:", err);
+      }
+      renderCalendar();
+    }
+
+    init();
   </script>
 </body>
 </html>
