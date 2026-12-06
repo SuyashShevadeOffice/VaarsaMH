@@ -104,7 +104,7 @@
       "publish_time_ist": "07:30",
       "timing_mode": "ritual_fixed",
       "category": "series",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Guruvar Check-in",
       "title": "मार्गशीर्ष पहिला गुरुवार — घटस्थापना पूजा व शुभ सकाळ",
       "short_label": "१ ला गुरुवार (घटस्थापना)",
@@ -113,7 +113,7 @@
       "hook": "आज मार्गशीर्ष पहिला गुरुवार! चौरंगावर कलश स्थापना आणि महालक्ष्मी पूजेची सुरुवात.",
       "angle": "Morning Puja checklist reminder post for the first Thursday of Margashirsha.",
       "visuals": "Traditional Chaurang, Rangoli & Kalash setup.",
-      "queue_slug": null,
+      "queue_slug": "2026/12/10/07-30_guruvar-1-post",
       "pre_reminder": null
     },
     {
@@ -123,7 +123,7 @@
       "publish_time_ist": "20:00",
       "timing_mode": "flexible_cultural",
       "category": "reminder",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Pre-Video Reminder",
       "title": "उद्या चंपाषष्ठी! वांग्याचं भरीत व भाकरीच्या नैवेद्याची कथा उद्या सकाळी",
       "short_label": "Reminder: उद्या चंपाषष्ठी (20:00)",
@@ -132,7 +132,7 @@
       "hook": "येळकोट येळकोट जय मल्हार! उद्या चंपाषष्ठी — जेजुरीची ही खास परंपरा उद्या सकाळी ७:३० वाजता पहा!",
       "angle": "Pre-video reminder post building anticipation for tomorrow morning's Champa Shashthi Reel.",
       "visuals": "Turmeric Gold Bhandara & Jejuri silhouette graphic.",
-      "queue_slug": null,
+      "queue_slug": "2026/12/14/20-00_champa-shashthi-reminder",
       "pre_reminder": null
     },
     {
@@ -142,7 +142,7 @@
       "publish_time_ist": "07:30",
       "timing_mode": "ritual_fixed",
       "category": "tentpole",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Must-Make Tentpole",
       "title": "चंपाषष्ठी (Champa Shashthi — खंडोबा उत्सव)",
       "short_label": "चंपाषष्ठी (खंडोबा उत्सव)",
@@ -151,12 +151,12 @@
       "hook": "येळकोट येळकोट जय मल्हार! चंपाषष्ठीला वांग्याचं भरीत आणि भाकरीचा नैवेद्य का असतो?",
       "angle": "Story of Khandoba defeating Mani-Malla at Jejuri, Bhandara (turmeric) tradition, and Bharit-Bhakri Naivedya.",
       "visuals": "Turmeric Yellow (#FFB703) & Crimson (#EF476F).",
-      "queue_slug": null,
+      "queue_slug": "2026/12/15/07-30_champa-shashthi",
       "pre_reminder": {
         "enabled": true,
         "date": "2026-12-14",
         "time_ist": "20:00",
-        "status": "planned",
+        "status": "scheduled",
         "ref_id": "champa-shashthi-reminder"
       }
     },
