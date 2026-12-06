@@ -120,9 +120,9 @@
       <h3>Recommended AI Thinking Level per Workflow Step (Save Model Quota)</h3>
       <div class="thinking-grid">
         <div class="thinking-card">
-          <span class="lvl-badge lvl-low">Thinking: Low</span>
-          <strong>1. Calendar &amp; Ticket Check</strong>
-          Reads <code>calendar.json</code>, open GitHub tickets, and <code>queue/</code> for the next 7 days and lists topics.
+          <span class="lvl-badge lvl-low">Thinking: Low (Check) / XHigh (Research)</span>
+          <strong>1. Calendar Check &amp; Research</strong>
+          Reads <code>calendar.json</code> &amp; <code>queue/</code> on <strong>Low</strong>. Use <strong>XHigh</strong> when researching new months, Samagri, Vidhi, or adding cultural events.
         </div>
         <div class="thinking-card">
           <span class="lvl-badge lvl-medium">Thinking: Medium</span>
@@ -161,8 +161,33 @@
       <div class="hook-box"><strong>Hook:</strong> <span id="mHook"></span></div>
       <div class="modal-body-row"><strong>Topic &amp; Angle:</strong> <span id="mAngle"></span></div>
       <div class="modal-body-row"><strong>Visual Direction:</strong> <span id="mVisuals"></span></div>
+      <div id="mResearchBox" style="display:none; margin-top:14px; padding:14px; border-radius:12px; background:rgba(255,183,3,0.06); border:1px solid rgba(255,183,3,0.22);">
+        <div style="font-weight:700; color:#ffb703; margin-bottom:8px;">✦ वारसा संशोधन व पूजा मार्गदर्शक (Research Vault)</div>
+        <div class="modal-body-row" id="mWhyRow"><strong>का व महत्त्व (Why):</strong> <span id="mWhy"></span></div>
+        <div class="modal-body-row" id="mSamagriRow"><strong>लागणारे साहित्य (Samagri):</strong> <ul id="mSamagri" style="margin:6px 0 0 18px;"></ul></div>
+        <div class="modal-body-row" id="mVidhiRow"><strong>पूजा विधी (Steps):</strong> <ol id="mVidhi" style="margin:6px 0 0 18px;"></ol></div>
+        <div class="modal-body-row" id="mNaivedyaRow"><strong>नैवेद्य (Naivedya):</strong> <span id="mNaivedya"></span></div>
+        <div class="modal-body-row" id="mRegionalRow"><strong>प्रादेशिक खासियत:</strong> <span id="mRegional"></span></div>
+      </div>
       <div class="hero-actions" style="margin-top:16px;">
         <button class="btn btn-primary" type="button" onclick="copyTopicPrompt()">Copy Antigravity Start Prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google-Calendar-Style Day View Modal -->
+  <div class="modal-backdrop" id="dayModal" onclick="closeModal('dayModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="status-badge st-planned">Day Schedule &amp; Research View</span>
+          <h2 id="dayModalTitle" style="margin-top:8px; color:#fff;"></h2>
+        </div>
+        <button class="btn" style="padding:6px 12px;" type="button" onclick="closeModal('dayModal')">Close</button>
+      </div>
+      <div id="dayModalList" style="display:flex; flex-direction:column; gap:12px; margin-top:8px;"></div>
+      <div class="hero-actions" style="margin-top:16px;">
+        <button class="btn btn-primary" type="button" onclick="addEventOnSelectedDay()">+ Add Another Event / Part on This Date</button>
       </div>
     </div>
   </div>
@@ -392,7 +417,7 @@
           const chipClass = getChipClass(ev);
           const lockIcon = ev.timing_mode === "ritual_fixed" ? "🔒" : "🕒";
           return `
-            <button class="event-chip ${chipClass}${hiddenClass}" onclick="openEventModal('${ev.id}')">
+            <button class="event-chip ${chipClass}${hiddenClass}" onclick="event.stopPropagation(); openEventModal('${ev.id}')">
               <strong>${ev.short_label}</strong>
               <span class="chip-meta">${lockIcon} ${ev.publish_time_ist} IST • ${ev.status}</span>
             </button>
@@ -400,7 +425,7 @@
         }).join("");
 
         html += `
-          <div class="day-cell${isToday ? " today" : ""}">
+          <div class="day-cell${isToday ? " today" : ""}" style="cursor:pointer;" onclick="openDayModal('${dateKey}')" title="Click to view full day schedule">
             <div class="day-num-row">
               <span class="day-num">${day}</span>
               ${isToday ? `<span class="today-tag">Today</span>` : ""}
@@ -490,7 +515,61 @@
       document.getElementById("mHook").textContent = ev.hook || "—";
       document.getElementById("mAngle").textContent = ev.angle || "—";
       document.getElementById("mVisuals").textContent = ev.visuals || "—";
+
+      const rBox = document.getElementById("mResearchBox");
+      const r = ev.research;
+      if (r) {
+        rBox.style.display = "block";
+        document.getElementById("mWhy").textContent = r.why_significance || "—";
+        document.getElementById("mSamagri").innerHTML = (r.samagri || []).map(x => `<li>${x}</li>`).join("");
+        document.getElementById("mSamagriRow").style.display = (r.samagri && r.samagri.length) ? "block" : "none";
+        document.getElementById("mVidhi").innerHTML = (r.vidhi_steps || []).map(x => `<li>${x}</li>`).join("");
+        document.getElementById("mVidhiRow").style.display = (r.vidhi_steps && r.vidhi_steps.length) ? "block" : "none";
+        document.getElementById("mNaivedya").textContent = r.naivedya || "—";
+        document.getElementById("mNaivedyaRow").style.display = r.naivedya ? "block" : "none";
+        document.getElementById("mRegional").textContent = r.regional_notes || "—";
+        document.getElementById("mRegionalRow").style.display = r.regional_notes ? "block" : "none";
+      } else {
+        rBox.style.display = "none";
+      }
+
       document.getElementById("eventModal").classList.add("open");
+    }
+
+    let selectedDayKey = "";
+    function openDayModal(dateKey) {
+      selectedDayKey = dateKey;
+      const dayEvents = (CALENDAR_DATA.events || [])
+        .filter(ev => (ev.publish_date || ev.date) === dateKey)
+        .sort((a, b) => (a.publish_time_ist || "").localeCompare(b.publish_time_ist || ""));
+      document.getElementById("dayModalTitle").textContent = `Schedule for ${dateKey}`;
+      const list = document.getElementById("dayModalList");
+      if (!dayEvents.length) {
+        list.innerHTML = `<div style="padding:16px; border-radius:12px; background:rgba(255,255,255,0.03); color:var(--muted);">No events scheduled on ${dateKey} yet. Click below to add one!</div>`;
+      } else {
+        list.innerHTML = dayEvents.map(ev => {
+          const badge = getStatusBadge(ev);
+          const hasRes = ev.research ? `<span style="color:#80ed99; font-size:0.78rem; margin-left:8px;">✦ Research Vault Ready</span>` : "";
+          return `
+            <div style="padding:14px; border-radius:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,183,3,0.2); cursor:pointer;" onclick="closeModal('dayModal'); openEventModal('${ev.id}')">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span class="status-badge ${badge.cls}">${badge.text}</span>
+                <span style="font-size:0.8rem; color:var(--muted);">${formatPlatforms(ev.platforms)}${hasRes}</span>
+              </div>
+              <h3 style="margin:8px 0 4px; color:#fff; font-size:1.05rem;">${ev.title}</h3>
+              <div style="font-size:0.85rem; color:var(--muted);">${ev.tithi || ""}</div>
+              <div style="font-size:0.86rem; color:#ffd166; margin-top:6px;">${ev.hook || ""}</div>
+            </div>
+          `;
+        }).join("");
+      }
+      document.getElementById("dayModal").classList.add("open");
+    }
+
+    function addEventOnSelectedDay() {
+      closeModal("dayModal");
+      if (selectedDayKey) document.getElementById("fDate").value = selectedDayKey;
+      openTicketAssistant();
     }
 
     function closeModal(id) {

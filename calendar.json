@@ -1,16 +1,24 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "brand": "VaarsaMH",
   "repo_site": "SuyashShevadeOffice/VaarsaMH",
   "repo_autopublish": "SuyashShevadeOffice/vaarsamh-autopublish",
   "timezone": "Asia/Kolkata",
-  "updated_at": "2026-12-05T22:35:00+05:30",
+  "updated_at": "2026-12-06T10:55:00+05:30",
   "scheduling_rules": {
     "lookahead_days": 7,
     "cron_utc": "*/15 * * * *",
-    "aligned_ist_minutes": ["00", "30"],
+    "aligned_ist_minutes": [
+      "00",
+      "30"
+    ],
     "ritual_fixed_note": "Parampara, Vrat, Puja, and Tithi-bound events stay anchored to their culturally accurate slot (e.g., 07:30 IST morning or 18:30 IST festival eve).",
-    "engagement_slots_ist": ["18:30", "07:30", "12:30", "20:30"],
+    "engagement_slots_ist": [
+      "18:30",
+      "07:30",
+      "12:30",
+      "20:30"
+    ],
     "min_same_day_gap_hours": 4,
     "pre_reminder_default_ist": "20:00"
   },
@@ -27,7 +35,10 @@
       "title": "उत्पत्ती एकादशी (Utpanna Ekadashi)",
       "short_label": "उत्पत्ती एकादशी",
       "tithi": "कार्तिक कृष्ण एकादशी (Amanta)",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "दिवाळीनंतरची पहिली एकादशी का खास असते? जाणून घ्या उत्पत्ती एकादशीचे महत्त्व!",
       "angle": "Origin of Ekadashi Devi; spiritual bridge from Diwali to the holy month of Margashirsha.",
       "visuals": "Deep purple & gold palette, Vishnu Tulsi motif, 25–30 sec.",
@@ -46,7 +57,9 @@
       "title": "मार्गशीर्ष गुरुवार २०२६ — ५ गुरुवार विशेष योग! (Teaser Post)",
       "short_label": "IG Post: ५ गुरुवार विशेष योग",
       "tithi": "मार्गशीर्ष पूर्वसंध्येची घोषणा",
-      "platforms": ["instagram_image"],
+      "platforms": [
+        "instagram_image"
+      ],
       "hook": "मार्गशीर्ष महिना सुरू होतोय आणि यंदा तब्बल ५ गुरुवार आले आहेत! (१० डिसेंबर ते ७ जानेवारी)",
       "angle": "Pre-video reminder & announcement post teasing the 5-Thursday Margashirsha Mahalaxmi Vrat series.",
       "visuals": "Festive graphic card with Kalash & gold typography.",
@@ -65,7 +78,10 @@
       "title": "कार्तिक अमावस्या / दीप अमावस्या (मार्गशीर्ष पूर्वसंध्या)",
       "short_label": "दीप अमावस्या (कार्तिक समाप्ती)",
       "tithi": "कार्तिक अमावस्या (Amanta)",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "उद्यापासून पवित्र मार्गशीर्ष महिना सुरू होतोय! आजच्या दीप अमावस्येचे महत्त्व काय?",
       "angle": "Closing of Kartik Amanta month with evening lamp lighting and preparation for Margashirsha.",
       "visuals": "Warm diya glow, dark indigo & gold.",
@@ -84,7 +100,10 @@
       "title": "मार्गशीर्ष गुरुवार — महालक्ष्मी व्रत २०२६ (5-Part Series)",
       "short_label": "Reel: महालक्ष्मी व्रत (18:30)",
       "tithi": "मार्गशीर्ष शुक्ल प्रतिपदा (पहिल्या गुरुवारची पूर्वसंध्या)",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "मार्गशीर्ष महिना सुरू होतोय! या वर्षी ५ गुरुवार आहेत — जाणून घ्या घटस्थापना ते उद्यापन!",
       "angle": "5 Thursdays in 2026–27 Margashirsha (Dec 10 to Jan 7). Explains Kalash/Ghatsthapana, Rangoli, Naivedya, and weekly Vrat Katha.",
       "visuals": "Kalash, mango leaves, Lotus Pink (#F78FB3) & Gold (#FFB703), 37 sec.",
@@ -109,12 +128,33 @@
       "title": "मार्गशीर्ष पहिला गुरुवार — घटस्थापना पूजा व शुभ सकाळ",
       "short_label": "१ ला गुरुवार (घटस्थापना)",
       "tithi": "मार्गशीर्ष शुक्ल प्रतिपदा / द्वितीया",
-      "platforms": ["instagram_image", "youtube_community"],
+      "platforms": [
+        "instagram_image",
+        "youtube_community"
+      ],
       "hook": "आज मार्गशीर्ष पहिला गुरुवार! चौरंगावर कलश स्थापना आणि महालक्ष्मी पूजेची सुरुवात.",
       "angle": "Morning Puja checklist reminder post for the first Thursday of Margashirsha.",
       "visuals": "Traditional Chaurang, Rangoli & Kalash setup.",
       "queue_slug": "2026/12/10/07-30_guruvar-1-post",
-      "pre_reminder": null
+      "pre_reminder": null,
+      "research": {
+        "why_significance": "मार्गशीर्ष महिन्यातील दर गुरुवारी सुख, समृद्धी आणि कौटुंबिक कल्याणासाठी महालक्ष्मीचे व्रत केले जाते. २०२६-२७ मध्ये १० डिसेंबर ते ७ जानेवारी असे तब्बल ५ गुरुवार आले आहेत.",
+        "samagri": [
+          "चौरंग व लाल/पिवळे वस्त्र",
+          "रांगोळी व हळद-कुंकू",
+          "तांब्याचा कलश, आंब्याची ५ पाने व श्रीफळ (नारळ)",
+          "देवी लक्ष्मीचा फोटो/मूर्ती व कमळ/झेंडूची फुले",
+          "महालक्ष्मी व्रत कथा पुस्तक, पंचामृत, कापूर व उदबत्ती"
+        ],
+        "vidhi_steps": [
+          "पहाटे स्नान करून चौरंगावर तांदळाची रांगोळी काढा.",
+          "तांब्याच्या कलशात पाणी, नाणे, सुपारी व आंब्याची पाने ठेवून त्यावर नारळ स्थापन करा.",
+          "हळद-कुंकू व फुले वाहून देवी लक्ष्मीची मनोभावे पूजा करा.",
+          "सायंकाळी महालक्ष्मी व्रतकथा वाचा, आरती करा व गोड नैवेद्य दाखवा."
+        ],
+        "naivedya": "पायसम / खीर, पुरण किंवा गोड लाह्या-फुटाणे व फळे.",
+        "regional_notes": "संपूर्ण महाराष्ट्रात घरोघरी महिला सवाष्ण जेवण, हळदी-कुंकू व सुवासिनींना वाण देऊन हे व्रत साजरे करतात."
+      }
     },
     {
       "id": "champa-shashthi-reminder",
@@ -128,7 +168,9 @@
       "title": "उद्या चंपाषष्ठी! वांग्याचं भरीत व भाकरीच्या नैवेद्याची कथा उद्या सकाळी",
       "short_label": "Reminder: उद्या चंपाषष्ठी (20:00)",
       "tithi": "मार्गशीर्ष शुक्ल पंचमी (पूर्वसंध्या)",
-      "platforms": ["instagram_image"],
+      "platforms": [
+        "instagram_image"
+      ],
       "hook": "येळकोट येळकोट जय मल्हार! उद्या चंपाषष्ठी — जेजुरीची ही खास परंपरा उद्या सकाळी ७:३० वाजता पहा!",
       "angle": "Pre-video reminder post building anticipation for tomorrow morning's Champa Shashthi Reel.",
       "visuals": "Turmeric Gold Bhandara & Jejuri silhouette graphic.",
@@ -147,7 +189,10 @@
       "title": "चंपाषष्ठी (Champa Shashthi — खंडोबा उत्सव)",
       "short_label": "चंपाषष्ठी (खंडोबा उत्सव)",
       "tithi": "मार्गशीर्ष शुक्ल षष्ठी",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "येळकोट येळकोट जय मल्हार! चंपाषष्ठीला वांग्याचं भरीत आणि भाकरीचा नैवेद्य का असतो?",
       "angle": "Story of Khandoba defeating Mani-Malla at Jejuri, Bhandara (turmeric) tradition, and Bharit-Bhakri Naivedya.",
       "visuals": "Turmeric Yellow (#FFB703) & Crimson (#EF476F).",
@@ -158,6 +203,23 @@
         "time_ist": "20:00",
         "status": "scheduled",
         "ref_id": "champa-shashthi-reminder"
+      },
+      "research": {
+        "why_significance": "मणी आणि मल्ल दैत्यांचा वध करून श्री खंडोबा (मल्हारी मार्तंड) विजयी झाले तो दिवस म्हणजे मार्गशीर्ष शुक्ल षष्ठी (चंपाषष्ठी). हिवाळ्यातील नवीन पिकांचा उत्सव म्हणूनही याला महत्त्व आहे.",
+        "samagri": [
+          "पिवळा भंडारा (हळद) व खोबरे",
+          "बेलपत्र व झेंडूची फुले",
+          "तळीसाठी ताम्हण, पान-सुपारी व दिवा",
+          "तांब्याचा कलश व धूप-दीप"
+        ],
+        "vidhi_steps": [
+          "मार्तंड भैरवाच्या षड्रात्रोत्सवाची (१० ते १५ डिसेंबर) सांगता या दिवशी होते.",
+          "देवाला पिवळा भंडारा व बेल अर्पण करून अभिषेक केला जातो.",
+          "तळी भरून \"सदानंदाचा येळकोट, येळकोट येळकोट जय मल्हार!\" असा जयघोष केला जातो.",
+          "कुलदैवत खंडोबाला वांग्याचे भरीत व बाजरीच्या भाकरीचा नैवेद्य दाखवला जातो."
+        ],
+        "naivedya": "वांग्याचे भरीत, बाजरीची भाकरी, कांद्याची पात व रोडगा.",
+        "regional_notes": "जेजुरी गडावर मुख्य उत्सव होतो; तसेच पाली, मालेगाव (नांदेड) आणि पश्चिम महाराष्ट्रात भव्य जत्रा व भंडारा उधळण असते."
       }
     },
     {
@@ -172,7 +234,10 @@
       "title": "धनुर्मास / खरमास प्रारंभ — शुभ कार्ये का थांबतात?",
       "short_label": "धनुर्मास प्रारंभ (12:30)",
       "tithi": "मार्गशीर्ष शुक्ल सप्तमी (धनु संक्रांती)",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "डिसेंबर मध्यापासून ते संक्रांतीपर्यंत लग्न व शुभ कार्ये का होत नाहीत? जाणून घ्या धनुर्मासाचे कारण!",
       "angle": "Astronomical & cultural reason behind Dhanurmas (Sun in Sagittarius until Makar Sankranti).",
       "visuals": "Solar zodiac & gold traditional motif.",
@@ -191,7 +256,10 @@
       "title": "मार्गशीर्ष दुसरा गुरुवार — महालक्ष्मी व्रत कथा",
       "short_label": "२ रा गुरुवार (व्रत कथा)",
       "tithi": "मार्गशीर्ष शुक्ल अष्टमी",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "मार्गशीर्ष दुसऱ्या गुरुवारी महालक्ष्मीची कथा का वाचतात? जाणून घ्या या व्रताचे फळ!",
       "angle": "Concise storytelling of the Mahalaxmi Vrat Katha and evening Aarti traditions.",
       "visuals": "Lotus Pink & Warm Diya Gold.",
@@ -210,12 +278,30 @@
       "title": "गीता जयंती व मोक्षदा एकादशी",
       "short_label": "गीता जयंती व एकादशी",
       "tithi": "मार्गशीर्ष शुक्ल एकादशी",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "ज्ञानेश्वरांच्या महाराष्ट्रात गीता जयंती का साजरी होते? एका मिनिटात समजून घ्या!",
       "angle": "Connecting Bhagavad Gita to Sant Dnyaneshwar's Dnyaneshwari — Marathi literary & spiritual pride.",
       "visuals": "Peacock feather blue & gold palette.",
       "queue_slug": null,
-      "pre_reminder": null
+      "pre_reminder": null,
+      "research": {
+        "why_significance": "कुरुक्षेत्रावर श्रीकृष्णाने अर्जुनाला भगवद्गीतेचा उपदेश केला तो पावन दिवस. महाराष्ट्रात संत ज्ञानेश्वरांनी याच गीतेवर \"ज्ञानेश्वरी\" रचून मराठी भाषेचा गौरव वाढवला.",
+        "samagri": [
+          "भगवद्गीता किंवा श्री ज्ञानेश्वरी ग्रंथ",
+          "पिवळी फुले, तुळशीपत्र व चंदन",
+          "शुद्ध तुपाचा दिवा"
+        ],
+        "vidhi_steps": [
+          "स्नानानंतर श्रीकृष्ण व गीता ग्रंथाचे पूजन करा.",
+          "गीतेचा १५ वा किंवा १२ वा अध्याय (किंवा ज्ञानेश्वरीतील पसायदान) पठण करा.",
+          "मोक्षदा एकादशीचा उपवास व सात्विक आहार ठेवा."
+        ],
+        "naivedya": "तुळशीपत्र अर्पण करून सात्विक फळे व पंजिरी.",
+        "regional_notes": "आळंदी व पंढरपूरसह राज्यभरात ज्ञानेश्वरी पारायण व पसायदान पठण केले जाते."
+      }
     },
     {
       "id": "datta-jayanti-reminder",
@@ -229,7 +315,9 @@
       "title": "उद्या श्री दत्त जयंती! महाराष्ट्रातील ४ प्रमुख दत्तपीठे (Pre-Video Teaser)",
       "short_label": "Reminder: उद्या दत्त जयंती (20:00)",
       "tithi": "मार्गशीर्ष शुक्ल चतुर्दशी",
-      "platforms": ["instagram_image"],
+      "platforms": [
+        "instagram_image"
+      ],
       "hook": "अवधूत चिंतन श्री गुरुदेव दत्त! उद्या मार्गशीर्ष पौर्णिमा — पहा दत्त जयंती विशेष व्हिडिओ उद्या सकाळी!",
       "angle": "Pre-video reminder teaser on Datta Jayanti eve.",
       "visuals": "Sacred Saffron & Audumbar tree silhouette card.",
@@ -248,7 +336,10 @@
       "title": "श्री दत्त जयंती (Shri Datta Jayanti)",
       "short_label": "श्री दत्त जयंती (पौर्णिमा)",
       "tithi": "मार्गशीर्ष पौर्णिमा",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "अवधूत चिंतन श्री गुरुदेव दत्त! महाराष्ट्रातील ४ प्रमुख दत्त स्थाने कोणती?",
       "angle": "Birth of Lord Dattatreya (Trimurti) + virtual tour of Audumbar, Narsobawadi, Akkalkot, and Gangapur.",
       "visuals": "Sacred Saffron (#FB8500) & Sandalwood Gold (#FFD166).",
@@ -259,6 +350,22 @@
         "time_ist": "20:00",
         "status": "planned",
         "ref_id": "datta-jayanti-reminder"
+      },
+      "research": {
+        "why_significance": "अत्री ऋषी व माता अनुसूया यांच्या भक्तीने ब्रह्मा, विष्णू आणि महेश यांचा एकत्र अवतार म्हणजे श्री दत्तात्रेय. गुरुतत्त्वाची पूजा करण्याचा हा सर्वोच्च दिवस आहे.",
+        "samagri": [
+          "दत्त महाराजांची मूर्ती/फोटो",
+          "औदुंबराची पाने, पिवळी फुले व गंध",
+          "गुरुचरित्र पोथी",
+          "धूप, दीप व आरती ताट"
+        ],
+        "vidhi_steps": [
+          "दत्त जयंतीपूर्वी ७ दिवस गुरुचरित्र पारायण सप्ताह केला जातो.",
+          "मार्गशीर्ष पौर्णिमेला दुपारी/सायंकाळी जन्मकाळ साजरा करून पाळणा गायला जातो.",
+          "\"अवधूत चिंतन श्री गुरुदेव दत्त\" नामस्मरण व आरती केली जाते."
+        ],
+        "naivedya": "सुंठवडा, पेढे, बेसन लाडू किंवा पुरणपोळी.",
+        "regional_notes": "औदुंबर, नरसोबाची वाडी, अक्कलकोट, माहूर गड व गाणगापूर या दत्तपीठांवर लाखो भाविकांची गर्दी असते."
       }
     },
     {
@@ -273,7 +380,10 @@
       "title": "मार्गशीर्ष तिसरा गुरुवार — नैवेद्य व पूजा परंपरा",
       "short_label": "३ रा गुरुवार (नैवेद्य परंपरा)",
       "tithi": "मार्गशीर्ष कृष्ण प्रतिपदा",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "मार्गशीर्ष गुरुवारी देवीला कोणता नैवेद्य दाखवला जातो आणि सवाष्ण पूजनाचे महत्त्व काय?",
       "angle": "Highlighting traditional Naivedya offerings, haldi-kunku, and community hospitality.",
       "visuals": "Saffron, Lotus Pink & Traditional Thali tones.",
@@ -292,7 +402,10 @@
       "title": "अखुरथ संकष्टी चतुर्थी",
       "short_label": "अखुरथ संकष्टी चतुर्थी",
       "tithi": "मार्गशीर्ष कृष्ण चतुर्थी",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "वर्षाची शेवटची संकष्टी! अष्टविनायकापैकी तुमचं आवडतं मंदिर कोणतं?",
       "angle": "Year-end engagement reel featuring Maharashtra's sacred Ashtavinayak shrines.",
       "visuals": "Sindoor Orange (#FB8500) & Gold.",
@@ -311,7 +424,10 @@
       "title": "चौथा गुरुवार + २०२७ नवे वर्ष सांस्कृतिक वेळापत्रक",
       "short_label": "४ था गुरुवार + २०२७ विशेष",
       "tithi": "मार्गशीर्ष कृष्ण अष्टमी",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "२०२७ मध्ये मराठी सण कधी आहेत? पहा नव्या वर्षाचं महाराष्ट्राचं सांस्कृतिक वेळापत्रक!",
       "angle": "4th Margashirsha Guruvar + 2027 New Year bridge highlighting Sankranti (Jan 15), Shivjayanti, Gudhi Padwa, and Ashadhi Wari.",
       "visuals": "Festive confetti & Maharashtrian Saffron.",
@@ -330,7 +446,10 @@
       "title": "सफला एकादशी (Saphala Ekadashi)",
       "short_label": "सफला एकादशी",
       "tithi": "मार्गशीर्ष कृष्ण एकादशी (Amanta)",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "नवीन वर्षातील पहिली एकादशी! कार्यात यश देणाऱ्या सफला एकादशीची कथा जाणून घ्या!",
       "angle": "First Ekadashi of 2027; significance of Saphala Ekadashi in Margashirsha Krishna Paksha.",
       "visuals": "Tulsi green & warm gold palette.",
@@ -349,7 +468,9 @@
       "title": "उद्या ५ वा मार्गशीर्ष गुरुवार उद्यापन + येळ अमावस्या (Reminder)",
       "short_label": "Reminder: उद्या उद्यापन + येळ अमावस्या (20:00)",
       "tithi": "मार्गशीर्ष कृष्ण चतुर्दशी",
-      "platforms": ["instagram_image"],
+      "platforms": [
+        "instagram_image"
+      ],
       "hook": "उद्या मार्गशीर्ष महिन्याचा ५ वा व शेवटचा गुरुवार उद्यापन आणि मराठवाड्याची अनोखी येळ अमावस्या!",
       "angle": "Pre-video reminder teaser for the 5th Guruvar Sangta & Vel Amavasya Reel.",
       "visuals": "Kalash + green harvest field silhouette card.",
@@ -368,7 +489,10 @@
       "title": "५ वा मार्गशीर्ष गुरुवार उद्यापन + येळ अमावस्या (Vel Amavasya)",
       "short_label": "५ वा गुरुवार उद्यापन + येळ अमावस्या",
       "tithi": "मार्गशीर्ष अमावस्या (Amanta)",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "शेतात जेवणाची पंगत! मराठवाडा आणि सोलापूरची अनोखी 'येळ अमावस्या' माहिती आहे का?",
       "angle": "5th Margashirsha Guruvar Udyapan/Sangta + Marathwada/Solapur's unique agricultural Vel Amavasya tradition.",
       "visuals": "Harvest Green (#80ED99) & Gold (#FFB703).",
@@ -379,6 +503,20 @@
         "time_ist": "20:00",
         "status": "planned",
         "ref_id": "guruvar-5-vel-amavasya-reminder"
+      },
+      "research": {
+        "why_significance": "दोन विशेष पर्वणी एकाच दिवशी: १) मार्गशीर्ष महिन्याचा ५ वा व शेवटचा गुरुवार (महालक्ष्मी व्रत उद्यापन), आणि २) मराठवाडा-सोलापूरची कृषी संस्कृती जपणारी येळ अमावस्या.",
+        "samagri": [
+          "उद्यापन: सवाष्ण पूजन साहित्य, हळदी-कुंकू व वाण (फळ/पोथी)",
+          "येळ अमावस्या: शेतातील कडब्याची कोपी, ५ दगडांची पांडव पूजा, अंत्रूळ व कुंकू"
+        ],
+        "vidhi_steps": [
+          "महालक्ष्मी व्रताचे उद्यापन करून सुवासिनींना हळदी-कुंकू व वाण द्या.",
+          "येळ अमावस्येला कुटुंबासह शेतात जाऊन काळ्या आईची (भूमातेची) व वनलक्ष्मीची पूजा करा.",
+          "शेतात एकत्र बसून भज्जी, आंबील व उंडा यांचा पंगत आनंद घ्या."
+        ],
+        "naivedya": "भज्जी (सर्व हिवाळी भाज्यांची), बाजरीचा उंडा, गव्हाची खीर व ताकाची आंबील.",
+        "regional_notes": "लातूर, धाराशिव, बीड व सोलापूर भागात येळ अमावस्या अत्यंत मोठ्या उत्साहात शेतात साजरी होते."
       }
     },
     {
@@ -393,7 +531,9 @@
       "title": "उद्या भोगी! हिवाळ्याची खास भाजी व तीळ-भाकरीचे विज्ञान (Reminder)",
       "short_label": "Reminder: उद्या भोगी (20:00)",
       "tithi": "पौष शुक्ल षष्ठी",
-      "platforms": ["instagram_image"],
+      "platforms": [
+        "instagram_image"
+      ],
       "hook": "न खाई भोगी तो सदा रोगी! उद्या सकाळी ७:३० वाजता पहा भोगीच्या भाजीमागचे आरोग्यशास्त्र!",
       "angle": "Pre-video reminder for Bhogi Reel.",
       "visuals": "Sesame & winter harvest warm terracotta card.",
@@ -412,7 +552,10 @@
       "title": "भोगी (Bhogi) — हिवाळ्याचा उत्सव व आरोग्यशास्त्र",
       "short_label": "भोगी (आरोग्य व परंपरा)",
       "tithi": "पौष शुक्ल सप्तमी",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "न खाई भोगी तो सदा रोगी! भोगीच्या भाजीमागे दडलेलं आरोग्यशास्त्र जाणून घ्या!",
       "angle": "Why Bhogichi Bhaji uses seasonal winter vegetables + Til-lavleli Bajrichi Bhakri.",
       "visuals": "Warm Earthy Terracotta & Sesame Gold.",
@@ -423,6 +566,20 @@
         "time_ist": "20:00",
         "status": "planned",
         "ref_id": "bhogi-reminder"
+      },
+      "research": {
+        "why_significance": "\"न खाई भोगी तो सदा रोगी!\" — मकर संक्रांतीच्या पूर्वसंध्येला थंडीच्या कडाक्यात शरीराला उष्णता व पोषण मिळावे म्हणून ऋतुमानानुसार ही परंपरा तयार झाली.",
+        "samagri": [
+          "ताजे तीळ, बाजरीचे पीठ",
+          "हरभरा, पावटा, वांगी, गाजर, बोरे, शेंगा, तिळाचा कूट"
+        ],
+        "vidhi_steps": [
+          "पहाटे तीळ लावून स्नान (अभ्यंग) केले जाते.",
+          "शेतातून आलेल्या ताज्या हिवाळी भाज्यांची एकत्र \"भोगीची भाजी\" बनवली जाते.",
+          "वरून तीळ लावून भाजलेली बाजरीची भाकरी देवापुढे नैवेद्य म्हणून ठेवली जाते."
+        ],
+        "naivedya": "भोगीची मिक्स भाजी, तीळ लावलेली बाजरीची भाकरी, मुगाची खिचडी व लोणी.",
+        "regional_notes": "संपूर्ण महाराष्ट्रात भोगीला नवीन पिकांचा आस्वाद घेऊन संक्रांतीचे स्वागत केले जाते."
       }
     },
     {
@@ -437,7 +594,9 @@
       "title": "उद्या मकर संक्रांत २०२७! १४ नाही तर १५ जानेवारीला का? (Reminder)",
       "short_label": "Reminder: उद्या मकर संक्रांत (20:00)",
       "tithi": "संक्रमण: १४ जानेवारी रात्री ९:१४ IST",
-      "platforms": ["instagram_image"],
+      "platforms": [
+        "instagram_image"
+      ],
       "hook": "आज रात्री ९:१४ वाजता सूर्य मकर राशीत प्रवेश करेल — म्हणून उद्या १५ जानेवारीला संक्रांतीचा पुण्यकाळ!",
       "angle": "Eve reminder clarifying the Jan 14 night transition and Jan 15 Punya Kaal.",
       "visuals": "Black & Royal Gold festive teaser card.",
@@ -456,7 +615,10 @@
       "title": "मकर संक्रांत २०२७ (Makar Sankranti) — १५ जानेवारी का?",
       "short_label": "मकर संक्रांत २०२७ (Flagship)",
       "tithi": "पौष शुक्ल अष्टमी • पुण्यकाळ: १५ जानेवारी दिवसभर",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "या वर्षी संक्रांत १४ नाही तर १५ जानेवारीला का आहे? पहा पंचांगाचं खरं कारण आणि तिळगुळाची परंपरा!",
       "angle": "1) Clear up Jan 14 vs 15 confusion (9:14 PM transition -> Jan 15 Punya Kaal). 2) Black clothes winter science, Tilgul & Haldi-Kunku.",
       "visuals": "Black & Gold Royal Theme (#1A0B2E + #FFB703).",
@@ -467,6 +629,22 @@
         "time_ist": "20:00",
         "status": "planned",
         "ref_id": "makar-sankranti-reminder"
+      },
+      "research": {
+        "why_significance": "१४ जानेवारी २०२७ ला रात्री ९:१४ वाजता सूर्य मकर राशीत प्रवेश करत असल्याने पुण्यकाळ १५ जानेवारीला आहे. सूर्य उत्तरायण सुरू झाल्यामुळे थंडीत उष्णता देणारे काळे कपडे व तीळ-गूळ वापरण्याची वैज्ञानिक परंपरा आहे.",
+        "samagri": [
+          "मातीची सुगड (मडकी), ऊस, बोरं, हरभरा, गाजर, कापूस",
+          "तीळ-गुळाचे लाडू/वडी व हळद-कुंकू",
+          "काळ्या रंगाचे पारंपरिक वस्त्र"
+        ],
+        "vidhi_steps": [
+          "सकाळी पुण्यकाळात (७:१५ ते ६:२१) स्नान करून सूर्यदेवाचे स्मरण करा.",
+          "सुगड पूजन करून ओवसा भरा.",
+          "मित्र-परिवाराला \"तिळगुळ घ्या, गोड गोड बोला!\" म्हणत तिळगुळ वाटून नात्यांमधील गोडवा वाढवा.",
+          "महिलांचा हळदी-कुंकू व वाण देण्याचा कार्यक्रम आयोजित करा."
+        ],
+        "naivedya": "तिळगुळाचे लाडू, गुळाची पोळी व सुगडमधील रानमेवा.",
+        "regional_notes": "महाराष्ट्रात सुगड पूजन, पतंगबाजी आणि महिनाभर चालणारा हळदी-कुंकू समारंभ खास असतो."
       }
     },
     {
@@ -481,7 +659,10 @@
       "title": "किंक्रांत (Kinkrant / करिदिन)",
       "short_label": "किंक्रांत (करिदिन)",
       "tithi": "पौष शुक्ल नवमी",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "संक्रांतीच्या दुसऱ्या दिवशी 'किंक्रांत' का साजरी करतात? बहुतेकांना ही गोष्ट माहित नसते!",
       "angle": "Legend of Goddess Sankranti slaying Kinkarasura; why it is called Karidin in Maharashtra.",
       "visuals": "Crimson & Gold.",
@@ -500,7 +681,10 @@
       "title": "पौष पुत्रदा एकादशी (Pausha Putrada Ekadashi)",
       "short_label": "पौष पुत्रदा एकादशी",
       "tithi": "पौष शुक्ल एकादशी",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "पौष महिन्यातील या एकादशीचे महत्त्व आणि विठ्ठल भक्तीची परंपरा!",
       "angle": "Significance of Pausha Putrada Ekadashi in Maharashtra's Warkari tradition.",
       "visuals": "Saffron & Tulsi Gold.",
@@ -519,7 +703,10 @@
       "title": "शाकंभरी पौर्णिमा / पौष पौर्णिमा",
       "short_label": "शाकंभरी पौर्णिमा",
       "tithi": "पौष पौर्णिमा",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "दुष्काळात भाज्या आणि फळे देणाऱ्या माता शाकंभरी देवीची अद्भुत कथा!",
       "angle": "Story of Goddess Shakambhari Devi and Pausha Purnima traditions.",
       "visuals": "Emerald Green & Gold.",
@@ -538,7 +725,10 @@
       "title": "लंबोदर संकष्टी चतुर्थी",
       "short_label": "लंबोदर संकष्टी चतुर्थी",
       "tithi": "पौष कृष्ण चतुर्थी (चंद्रोदय ~९:२५ PM)",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "नव्या वर्षातील पहिली संकष्टी चतुर्थी — जाणून घ्या चंद्रोदयाची वेळ आणि बाप्पाची कथा!",
       "angle": "First Sankashti of 2027 with Maharashtra moonrise window (~9:25–9:32 PM IST).",
       "visuals": "Sindoor Orange & Gold.",
@@ -557,7 +747,10 @@
       "title": "प्रजासत्ताक दिन विशेष — महाराष्ट्राचे स्वातंत्र्यवीर",
       "short_label": "प्रजासत्ताक दिन (09:00)",
       "tithi": "२६ जानेवारी २०२७",
-      "platforms": ["youtube_shorts", "instagram_reels"],
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
       "hook": "प्रजासत्ताक दिनानिमित्त महाराष्ट्राच्या या महान क्रांतिकारकांना आणि समाजसुधारकांना सलाम!",
       "angle": "Tribute to Maharashtra's contribution to India's freedom & constitution.",
       "visuals": "Tricolor Saffron, White, Green & Gold.",
