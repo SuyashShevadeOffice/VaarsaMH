@@ -4,7 +4,7 @@
   "repo_site": "SuyashShevadeOffice/VaarsaMH",
   "repo_autopublish": "SuyashShevadeOffice/vaarsamh-autopublish",
   "timezone": "Asia/Kolkata",
-  "updated_at": "2026-12-06T10:55:00+05:30",
+  "updated_at": "2026-12-06T14:43:00+05:30",
   "scheduling_rules": {
     "lookahead_days": 7,
     "cron_utc": "*/15 * * * *",
@@ -129,13 +129,13 @@
       "short_label": "१ ला गुरुवार (घटस्थापना)",
       "tithi": "मार्गशीर्ष शुक्ल प्रतिपदा / द्वितीया",
       "platforms": [
-        "instagram_image",
-        "youtube_community"
+        "youtube_shorts",
+        "instagram_reels"
       ],
       "hook": "आज मार्गशीर्ष पहिला गुरुवार! चौरंगावर कलश स्थापना आणि महालक्ष्मी पूजेची सुरुवात.",
       "angle": "Morning Puja checklist reminder post for the first Thursday of Margashirsha.",
       "visuals": "Traditional Chaurang, Rangoli & Kalash setup.",
-      "queue_slug": "2026/12/10/07-30_guruvar-1-post",
+      "queue_slug": "2026/12/10/07-30_guruvar-1",
       "pre_reminder": null,
       "research": {
         "why_significance": "मार्गशीर्ष महिन्यातील दर गुरुवारी सुख, समृद्धी आणि कौटुंबिक कल्याणासाठी महालक्ष्मीचे व्रत केले जाते. २०२६-२७ मध्ये १० डिसेंबर ते ७ जानेवारी असे तब्बल ५ गुरुवार आले आहेत.",
@@ -155,6 +155,27 @@
         "naivedya": "पायसम / खीर, पुरण किंवा गोड लाह्या-फुटाणे व फळे.",
         "regional_notes": "संपूर्ण महाराष्ट्रात घरोघरी महिला सवाष्ण जेवण, हळदी-कुंकू व सुवासिनींना वाण देऊन हे व्रत साजरे करतात."
       }
+    },
+    {
+      "id": "guruvar-1-checklist",
+      "date": "2026-12-10",
+      "publish_date": "2026-12-10",
+      "publish_time_ist": "12:30",
+      "timing_mode": "flexible_cultural",
+      "category": "series",
+      "status": "scheduled",
+      "priority": "Saveable Checklist Card",
+      "title": "मार्गशीर्ष पहिला गुरुवार — पूजा साहित्य व विधी Checklist",
+      "short_label": "IG Card: पूजा साहित्य Checklist (12:30)",
+      "tithi": "मार्गशीर्ष शुक्ल प्रतिपदा / द्वितीया",
+      "platforms": [
+        "instagram_image"
+      ],
+      "hook": "आज मार्गशीर्ष पहिला गुरुवार! संपूर्ण पूजा साहित्य आणि सोपी ४-पायऱ्यांची विधी Save करा.",
+      "angle": "Saveable infographic checklist card complementing the 07:30 IST Reel.",
+      "visuals": "1080x1350 Pooja Thali backdrop + Samagri & 4-step Vidhi card.",
+      "queue_slug": "2026/12/10/12-30_guruvar-1-checklist",
+      "pre_reminder": null
     },
     {
       "id": "champa-shashthi-reminder",
