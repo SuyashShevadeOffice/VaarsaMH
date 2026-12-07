@@ -4,7 +4,7 @@
   "repo_site": "SuyashShevadeOffice/VaarsaMH",
   "repo_autopublish": "SuyashShevadeOffice/vaarsamh-autopublish",
   "timezone": "Asia/Kolkata",
-  "updated_at": "2026-12-06T14:43:00+05:30",
+  "updated_at": "2026-12-07T13:22:00+05:30",
   "scheduling_rules": {
     "lookahead_days": 7,
     "cron_utc": "*/15 * * * *",
@@ -67,6 +67,94 @@
       "pre_reminder": null
     },
     {
+      "id": "fort-pratapgad",
+      "date": "2026-12-07",
+      "publish_date": "2026-12-07",
+      "publish_time_ist": "16:00",
+      "timing_mode": "flexible_cultural",
+      "category": "quick",
+      "status": "planned",
+      "priority": "Fort Series • Ep 1",
+      "title": "प्रतापगड — १६५९ च्या ऐतिहासिक विजयाचा साक्षीदार!",
+      "short_label": "किल्ले १: प्रतापगड (16:00)",
+      "tithi": "महाराष्ट्र दुर्गवारसा मालिका",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
+      "hook": "दाट धुक्यात हरवलेला सातारा जिल्ह्यातील हा डोंगरी किल्ला एका अशा रात्रीचा साक्षीदार आहे, ज्याने स्वराज्याचा इतिहास बदलला!",
+      "angle": "1656 Par Pass construction under Moropant Pingle, Machi-Balekilla defense, 1659 Javali strategy & Tulja Bhavani Temple.",
+      "visuals": "Hybrid real fort photos + Paper Atlas parchment map & gold ribbons.",
+      "queue_slug": null,
+      "pre_reminder": null
+    },
+    {
+      "id": "fort-raigad",
+      "date": "2026-12-07",
+      "publish_date": "2026-12-07",
+      "publish_time_ist": "20:30",
+      "timing_mode": "flexible_cultural",
+      "category": "quick",
+      "status": "planned",
+      "priority": "Fort Series • Ep 2",
+      "title": "रायगड किल्ला — स्वराज्याची अजिंक्य राजधानी!",
+      "short_label": "किल्ले २: रायगड (20:30)",
+      "tithi": "महाराष्ट्र दुर्गवारसा मालिका",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
+      "hook": "सह्याद्रीच्या उंच कड्यावर उभा असलेला हा दुर्ग कधी काळी रायरी म्हणून ओळखला जायचा, पण पुढे स्वराज्याची राजधानी बनला!",
+      "angle": "1656 renaming from Rairi to Raigad, Hiroji Indulkar Maha Darwaza, 1674 Shiv Rajyabhishek & Takmak Tok.",
+      "visuals": "Hybrid real Raigad photos + Paper Atlas maps, ribbons & wax seal.",
+      "queue_slug": null,
+      "pre_reminder": null
+    },
+    {
+      "id": "fort-sindhudurg",
+      "date": "2026-12-08",
+      "publish_date": "2026-12-08",
+      "publish_time_ist": "07:30",
+      "timing_mode": "flexible_cultural",
+      "category": "quick",
+      "status": "planned",
+      "priority": "Fort Series • Ep 3",
+      "title": "सिंधुदुर्ग — समुद्रातील अजिंक्य जलदुर्ग कसा उभारला?",
+      "short_label": "किल्ले ३: सिंधुदुर्ग (07:30)",
+      "tithi": "महाराष्ट्र दुर्गवारसा मालिका",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
+      "hook": "उसळत्या अरबी समुद्राच्या लाटांवर गेली साडेतीनशे वर्षे ताठ मानेने उभा असलेला हा किल्ला कोणता आहे, माहिती आहे का?",
+      "angle": "1664 Kurte Island sea fort, molten lead foundation by Hiroji Indulkar, secret Gomukhi entrance & Shivrajeshwar Temple.",
+      "visuals": "Hybrid real Sindhudurg photos + Paper Atlas Konkan map & sea-fort overlays.",
+      "queue_slug": null,
+      "pre_reminder": null
+    },
+    {
+      "id": "fort-shivneri",
+      "date": "2026-12-08",
+      "publish_date": "2026-12-08",
+      "publish_time_ist": "12:30",
+      "timing_mode": "flexible_cultural",
+      "category": "quick",
+      "status": "planned",
+      "priority": "Fort Series • Ep 4",
+      "title": "शिवनेरी — छत्रपती शिवाजी महाराजांचे पवित्र जन्मस्थान!",
+      "short_label": "किल्ले ४: शिवनेरी (12:30)",
+      "tithi": "महाराष्ट्र दुर्गवारसा मालिका",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
+      "hook": "पुणे जिल्ह्यातील जुन्नर जवळच्या या उंच डोंगरावर महाराष्ट्राच्या इतिहासातील सर्वात तेजोमय सूर्य उगवला होता.",
+      "angle": "Birthplace of Chhatrapati Shivaji Maharaj (19 Feb 1630), 7 impregnable gates, Shivai Devi & Badami Talav.",
+      "visuals": "Hybrid real Shivneri photos + Paper Atlas Junnar map & gold ribbons.",
+      "queue_slug": null,
+      "pre_reminder": null
+    },
+    {
       "id": "kartik-deep-amavasya",
       "date": "2026-12-08",
       "publish_date": "2026-12-08",
@@ -85,6 +173,50 @@
       "hook": "उद्यापासून पवित्र मार्गशीर्ष महिना सुरू होतोय! आजच्या दीप अमावस्येचे महत्त्व काय?",
       "angle": "Closing of Kartik Amanta month with evening lamp lighting and preparation for Margashirsha.",
       "visuals": "Warm diya glow, dark indigo & gold.",
+      "queue_slug": null,
+      "pre_reminder": null
+    },
+    {
+      "id": "fort-sinhagad",
+      "date": "2026-12-09",
+      "publish_date": "2026-12-09",
+      "publish_time_ist": "07:30",
+      "timing_mode": "flexible_cultural",
+      "category": "quick",
+      "status": "planned",
+      "priority": "Fort Series • Ep 5",
+      "title": "सिंहगड — गड आला पण सिंह गेला!",
+      "short_label": "किल्ले ५: सिंहगड (07:30)",
+      "tithi": "महाराष्ट्र दुर्गवारसा मालिका",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
+      "hook": "पुण्याच्या आकाशात दिमाखाने उभा असलेला हा कोंढाणा किल्ला एका अशा पराक्रमाचा साक्षीदार आहे, जो आजही अंगावर काटा आणतो.",
+      "angle": "Feb 1670 Battle of Sinhagad, Subhedar Tanaji Malusare, Kalyan Darwaza & Devtake.",
+      "visuals": "Hybrid real Sinhagad photos + Paper Atlas night wash & crimson battle seal.",
+      "queue_slug": null,
+      "pre_reminder": null
+    },
+    {
+      "id": "fort-panhala",
+      "date": "2026-12-09",
+      "publish_date": "2026-12-09",
+      "publish_time_ist": "12:30",
+      "timing_mode": "flexible_cultural",
+      "category": "quick",
+      "status": "planned",
+      "priority": "Fort Series • Ep 6",
+      "title": "पन्हाळा — पावनखिंडीच्या अभेद्य रणनीतीचा साक्षीदार!",
+      "short_label": "किल्ले ६: पन्हाळा (12:30)",
+      "tithi": "महाराष्ट्र दुर्गवारसा मालिका",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels"
+      ],
+      "hook": "कोल्हापूर जवळच्या पन्हाळगडाची तटबंदी आजही त्या एका रात्रीची गोष्ट सांगते, जिथे निष्ठेने इतिहास घडवला.",
+      "angle": "1660 Siege of Panhala, Sajja Kothi, Teen Darwaza & Baji Prabhu Deshpande heroic stand at Pavankhind.",
+      "visuals": "Hybrid real Panhala photos + Paper Atlas Kolhapur-Vishalgad route map.",
       "queue_slug": null,
       "pre_reminder": null
     },
