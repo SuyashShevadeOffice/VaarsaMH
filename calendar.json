@@ -4,7 +4,7 @@
   "repo_site": "SuyashShevadeOffice/VaarsaMH",
   "repo_autopublish": "SuyashShevadeOffice/vaarsamh-autopublish",
   "timezone": "Asia/Kolkata",
-  "updated_at": "2026-12-07T13:22:00+05:30",
+  "updated_at": "2026-12-07T14:11:00+05:30",
   "scheduling_rules": {
     "lookahead_days": 7,
     "cron_utc": "*/15 * * * *",
@@ -73,7 +73,7 @@
       "publish_time_ist": "16:00",
       "timing_mode": "flexible_cultural",
       "category": "quick",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Fort Series • Ep 1",
       "title": "प्रतापगड — १६५९ च्या ऐतिहासिक विजयाचा साक्षीदार!",
       "short_label": "किल्ले १: प्रतापगड (16:00)",
@@ -85,7 +85,7 @@
       "hook": "दाट धुक्यात हरवलेला सातारा जिल्ह्यातील हा डोंगरी किल्ला एका अशा रात्रीचा साक्षीदार आहे, ज्याने स्वराज्याचा इतिहास बदलला!",
       "angle": "1656 Par Pass construction under Moropant Pingle, Machi-Balekilla defense, 1659 Javali strategy & Tulja Bhavani Temple.",
       "visuals": "Hybrid real fort photos + Paper Atlas parchment map & gold ribbons.",
-      "queue_slug": null,
+      "queue_slug": "2026/12/07/16-00_fort-pratapgad",
       "pre_reminder": null
     },
     {
@@ -95,7 +95,7 @@
       "publish_time_ist": "20:30",
       "timing_mode": "flexible_cultural",
       "category": "quick",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Fort Series • Ep 2",
       "title": "रायगड किल्ला — स्वराज्याची अजिंक्य राजधानी!",
       "short_label": "किल्ले २: रायगड (20:30)",
@@ -107,7 +107,7 @@
       "hook": "सह्याद्रीच्या उंच कड्यावर उभा असलेला हा दुर्ग कधी काळी रायरी म्हणून ओळखला जायचा, पण पुढे स्वराज्याची राजधानी बनला!",
       "angle": "1656 renaming from Rairi to Raigad, Hiroji Indulkar Maha Darwaza, 1674 Shiv Rajyabhishek & Takmak Tok.",
       "visuals": "Hybrid real Raigad photos + Paper Atlas maps, ribbons & wax seal.",
-      "queue_slug": null,
+      "queue_slug": "2026/12/07/20-30_fort-raigad",
       "pre_reminder": null
     },
     {
@@ -117,7 +117,7 @@
       "publish_time_ist": "07:30",
       "timing_mode": "flexible_cultural",
       "category": "quick",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Fort Series • Ep 3",
       "title": "सिंधुदुर्ग — समुद्रातील अजिंक्य जलदुर्ग कसा उभारला?",
       "short_label": "किल्ले ३: सिंधुदुर्ग (07:30)",
@@ -129,7 +129,7 @@
       "hook": "उसळत्या अरबी समुद्राच्या लाटांवर गेली साडेतीनशे वर्षे ताठ मानेने उभा असलेला हा किल्ला कोणता आहे, माहिती आहे का?",
       "angle": "1664 Kurte Island sea fort, molten lead foundation by Hiroji Indulkar, secret Gomukhi entrance & Shivrajeshwar Temple.",
       "visuals": "Hybrid real Sindhudurg photos + Paper Atlas Konkan map & sea-fort overlays.",
-      "queue_slug": null,
+      "queue_slug": "2026/12/08/07-30_fort-sindhudurg",
       "pre_reminder": null
     },
     {
