@@ -4,7 +4,7 @@
   "repo_site": "SuyashShevadeOffice/VaarsaMH",
   "repo_autopublish": "SuyashShevadeOffice/vaarsamh-autopublish",
   "timezone": "Asia/Kolkata",
-  "updated_at": "2026-12-07T14:11:00+05:30",
+  "updated_at": "2026-12-08T09:36:00+05:30",
   "scheduling_rules": {
     "lookahead_days": 7,
     "cron_utc": "*/15 * * * *",
@@ -139,7 +139,7 @@
       "publish_time_ist": "12:30",
       "timing_mode": "flexible_cultural",
       "category": "quick",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Fort Series • Ep 4",
       "title": "शिवनेरी — छत्रपती शिवाजी महाराजांचे पवित्र जन्मस्थान!",
       "short_label": "किल्ले ४: शिवनेरी (12:30)",
@@ -151,7 +151,7 @@
       "hook": "पुणे जिल्ह्यातील जुन्नर जवळच्या या उंच डोंगरावर महाराष्ट्राच्या इतिहासातील सर्वात तेजोमय सूर्य उगवला होता.",
       "angle": "Birthplace of Chhatrapati Shivaji Maharaj (19 Feb 1630), 7 impregnable gates, Shivai Devi & Badami Talav.",
       "visuals": "Hybrid real Shivneri photos + Paper Atlas Junnar map & gold ribbons.",
-      "queue_slug": null,
+      "queue_slug": "2026/12/08/12-30_fort-shivneri",
       "pre_reminder": null
     },
     {
@@ -183,7 +183,7 @@
       "publish_time_ist": "07:30",
       "timing_mode": "flexible_cultural",
       "category": "quick",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Fort Series • Ep 5",
       "title": "सिंहगड — गड आला पण सिंह गेला!",
       "short_label": "किल्ले ५: सिंहगड (07:30)",
@@ -195,7 +195,7 @@
       "hook": "पुण्याच्या आकाशात दिमाखाने उभा असलेला हा कोंढाणा किल्ला एका अशा पराक्रमाचा साक्षीदार आहे, जो आजही अंगावर काटा आणतो.",
       "angle": "Feb 1670 Battle of Sinhagad, Subhedar Tanaji Malusare, Kalyan Darwaza & Devtake.",
       "visuals": "Hybrid real Sinhagad photos + Paper Atlas night wash & crimson battle seal.",
-      "queue_slug": null,
+      "queue_slug": "2026/12/09/07-30_fort-sinhagad",
       "pre_reminder": null
     },
     {
@@ -205,7 +205,7 @@
       "publish_time_ist": "12:30",
       "timing_mode": "flexible_cultural",
       "category": "quick",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Fort Series • Ep 6",
       "title": "पन्हाळा — पावनखिंडीच्या अभेद्य रणनीतीचा साक्षीदार!",
       "short_label": "किल्ले ६: पन्हाळा (12:30)",
@@ -217,7 +217,7 @@
       "hook": "कोल्हापूर जवळच्या पन्हाळगडाची तटबंदी आजही त्या एका रात्रीची गोष्ट सांगते, जिथे निष्ठेने इतिहास घडवला.",
       "angle": "1660 Siege of Panhala, Sajja Kothi, Teen Darwaza & Baji Prabhu Deshpande heroic stand at Pavankhind.",
       "visuals": "Hybrid real Panhala photos + Paper Atlas Kolhapur-Vishalgad route map.",
-      "queue_slug": null,
+      "queue_slug": "2026/12/09/12-30_fort-panhala",
       "pre_reminder": null
     },
     {
@@ -395,6 +395,27 @@
       "angle": "Astronomical & cultural reason behind Dhanurmas (Sun in Sagittarius until Makar Sankranti).",
       "visuals": "Solar zodiac & gold traditional motif.",
       "queue_slug": null,
+      "pre_reminder": null
+    },
+    {
+      "id": "guruvar-2-reminder",
+      "date": "2026-12-16",
+      "publish_date": "2026-12-16",
+      "publish_time_ist": "20:00",
+      "timing_mode": "flexible_cultural",
+      "category": "reminder",
+      "status": "scheduled",
+      "priority": "Pre-Video Reminder",
+      "title": "उद्या दुसरा मार्गशीर्ष गुरुवार! महालक्ष्मी व्रतकथा उद्या सकाळी ७:३० वाजता",
+      "short_label": "Reminder: उद्या २ रा गुरुवार (20:00)",
+      "tithi": "मार्गशीर्ष शुक्ल सप्तमी",
+      "platforms": [
+        "instagram_image"
+      ],
+      "hook": "उद्या मार्गशीर्ष महिन्याचा दुसरा गुरुवार! महालक्ष्मी व्रतकथेमागचा खरा संदेश उद्या सकाळी ७:३० वाजता पहा!",
+      "angle": "Pre-video reminder IG post for the 2nd Margashirsha Guruvar Reel.",
+      "visuals": "Kalash, Lotus Pink & Warm Gold card.",
+      "queue_slug": "2026/12/16/20-00_guruvar-2-reminder",
       "pre_reminder": null
     },
     {
