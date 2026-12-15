@@ -79,6 +79,7 @@
         <button class="filter-pill" onclick="setFilter('series', this)">Guruvar Series</button>
         <button class="filter-pill" onclick="setFilter('reminder', this)">Pre-Video Reminders</button>
         <button class="filter-pill" onclick="setFilter('quick', this)">Quick Reels</button>
+        <button class="filter-pill" onclick="setFilter('longform', this)">YouTube Long-Form</button>
       </div>
       <div class="filter-group" role="group" aria-label="Switch month">
         <button class="filter-pill active" id="btnMonthDec" onclick="setMonth(2026, 11, this)">Dec 2026</button>
@@ -161,6 +162,9 @@
       <div class="hook-box"><strong>Hook:</strong> <span id="mHook"></span></div>
       <div class="modal-body-row"><strong>Topic &amp; Angle:</strong> <span id="mAngle"></span></div>
       <div class="modal-body-row"><strong>Visual Direction:</strong> <span id="mVisuals"></span></div>
+      <div class="modal-body-row" id="mPillarRow" style="display:none;"><strong>Content Pillar:</strong> <span id="mPillar"></span></div>
+      <div class="modal-body-row" id="mCtaRow" style="display:none;"><strong>CTA / Growth Trigger:</strong> <span id="mCta"></span></div>
+      <div class="modal-body-row" id="mMonetizeRow" style="display:none;"><strong>Monetization Tie-In:</strong> <span id="mMonetize"></span></div>
       <div id="mResearchBox" style="display:none; margin-top:14px; padding:14px; border-radius:12px; background:rgba(255,183,3,0.06); border:1px solid rgba(255,183,3,0.22);">
         <div style="font-weight:700; color:#ffb703; margin-bottom:8px;">✦ वारसा संशोधन व पूजा मार्गदर्शक (Research Vault)</div>
         <div class="modal-body-row" id="mWhyRow"><strong>का व महत्त्व (Why):</strong> <span id="mWhy"></span></div>
@@ -314,13 +318,16 @@
     let selectedEvent = null;
 
     function getReferenceTodayStr() {
-      // Use real local date if in Dec 2026, otherwise default to 2026-12-05 for Dec preview
+      // Use real local date if in Dec 2026 or Jan 2027, otherwise default to 2026-12-15
       const now = new Date();
-      if (now.getFullYear() === 2026 && now.getMonth() === 11) {
-        const d = String(now.getDate()).padStart(2, "0");
-        return `2026-12-${d}`;
+      const y = now.getFullYear();
+      const m = now.getMonth();
+      if ((y === 2026 && m === 11) || (y === 2027 && m === 0)) {
+        const mm = String(m + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        return `${y}-${mm}-${dd}`;
       }
-      return "2026-12-05";
+      return "2026-12-15";
     }
 
     function isWithinNextDays(dateStr, days) {
@@ -349,6 +356,7 @@
     function formatPlatforms(list) {
       const map = {
         youtube_shorts: "YouTube Shorts (@VaarsaMH)",
+        youtube_long: "YouTube Long-Form 6–10 min (@VaarsaMH)",
         instagram_reels: "Instagram Reels (@vaarsamh)",
         instagram_image: "Instagram Image Post (@vaarsamh)",
         youtube_community: "YouTube Community (@VaarsaMH)"
@@ -360,6 +368,7 @@
       if (activeFilter === "all") return true;
       if (activeFilter === "next7") return isWithinNextDays(ev.publish_date || ev.date, 7);
       if (activeFilter === "live") return ev.status === "published" || ev.status === "scheduled";
+      if (activeFilter === "longform") return (ev.platforms || []).includes("youtube_long");
       return ev.category === activeFilter;
     }
 
@@ -515,6 +524,35 @@
       document.getElementById("mHook").textContent = ev.hook || "—";
       document.getElementById("mAngle").textContent = ev.angle || "—";
       document.getElementById("mVisuals").textContent = ev.visuals || "—";
+
+      const pillarMap = {
+        tithi_upay: "तिथी व सोपे उपाय / व्रत (Tithi & Problem-Solving Remedies)",
+        temple_mystery: "मंदिर व दुर्ग रहस्य (Temple & Fort Mysteries)",
+        sant_katha: "संत व पौराणिक कथा (Sant & Pauranik Stories)",
+        tradition_science: "आजीची परंपरा आणि विज्ञान (Everyday Ritual Science)",
+        longform_guide: "संपूर्ण पूजा विधी व पंचांग (Weekly YouTube Long-Form)"
+      };
+      const pRow = document.getElementById("mPillarRow");
+      if (ev.pillar) {
+        pRow.style.display = "block";
+        document.getElementById("mPillar").textContent = pillarMap[ev.pillar] || ev.pillar;
+      } else {
+        pRow.style.display = "none";
+      }
+      const cRow = document.getElementById("mCtaRow");
+      if (ev.cta) {
+        cRow.style.display = "block";
+        document.getElementById("mCta").textContent = ev.cta;
+      } else {
+        cRow.style.display = "none";
+      }
+      const monRow = document.getElementById("mMonetizeRow");
+      if (ev.monetization_tie) {
+        monRow.style.display = "block";
+        document.getElementById("mMonetize").textContent = ev.monetization_tie;
+      } else {
+        monRow.style.display = "none";
+      }
 
       const rBox = document.getElementById("mResearchBox");
       const r = ev.research;
