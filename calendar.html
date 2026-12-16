@@ -783,7 +783,7 @@
     function copyTopicPrompt() {
       if (!selectedEvent) return;
       const prompt =
-        `Use faceless-shorts skill for VaarsaMH topic "${selectedEvent.title}" ` +
+        `Use vaarsamh-autopilot skill for VaarsaMH topic "${selectedEvent.title}" ` +
         `(${selectedEvent.publish_date} ${selectedEvent.publish_time_ist} IST). ` +
         `Start at Step 2 (script & metadata confirmation) using Medium thinking.`;
       navigator.clipboard.writeText(prompt);
