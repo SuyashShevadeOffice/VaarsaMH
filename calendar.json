@@ -813,7 +813,7 @@
       "timing_mode": "flexible_cultural",
       "category": "reminder",
       "pillar": "tithi_upay",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Pre-Video Reminder",
       "title": "उद्या श्री दत्त जयंती! महाराष्ट्रातील ४ प्रमुख दत्तपीठे (Pre-Video Teaser)",
       "short_label": "Reminder: उद्या दत्त जयंती (20:00)",
@@ -824,7 +824,7 @@
       "hook": "अवधूत चिंतन श्री गुरुदेव दत्त! उद्या मार्गशीर्ष पौर्णिमा — पहा दत्त जयंती विशेष व्हिडिओ उद्या सकाळी!",
       "angle": "Pre-video reminder teaser on Datta Jayanti eve.",
       "visuals": "Sacred Saffron & Audumbar tree silhouette card.",
-      "queue_slug": null,
+      "queue_slug": "2026/12/22/20-00_datta-jayanti-reminder",
       "pre_reminder": null
     },
     {
@@ -1003,7 +1003,7 @@
       "timing_mode": "flexible_cultural",
       "category": "reminder",
       "pillar": "tithi_upay",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Pre-Video Reminder",
       "title": "उद्या २०२६ मधील शेवटची संकष्टी! चंद्रोदय वेळ व गणपती उपाय उद्या सकाळी",
       "short_label": "Reminder: उद्या संकष्टी (20:00)",
@@ -1014,7 +1014,7 @@
       "hook": "उद्या २०२६ वर्षाची शेवटची अखुरथ संकष्टी चतुर्थी! चंद्रोदयाची वेळ आणि विघ्नहर्ता उपाय उद्या सकाळी ७:३० वाजता पहा!",
       "angle": "Pre-video reminder for year-end Akhuratha Sankashti Chaturthi.",
       "visuals": "Sindoor Orange & Gold Ganpati card.",
-      "queue_slug": null,
+      "queue_slug": "2026/12/25/20-00_sankashti-dec-reminder",
       "pre_reminder": null
     },
     {
@@ -1235,7 +1235,7 @@
       "timing_mode": "flexible_cultural",
       "category": "series",
       "pillar": "longform_guide",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "2027 Launch + PDF Drop",
       "title": "२०२७ मधील सर्व मोठे मराठी सण एका मिनिटात + मोफत पंचांग वेळापत्रक!",
       "short_label": "२०२७ सण वेळापत्रक + PDF (18:30)",
@@ -1249,7 +1249,7 @@
       "visuals": "Festive Maharashtrian Saffron & Royal Gold calendar cards.",
       "cta": "हा व्हिडिओ Save करा आणि २०२७ संपूर्ण मराठी पंचांग PDF साठी कमेंटमध्ये '2027' लिहा / Bio लिंक पहा!",
       "monetization_tie": "LAUNCHES VaarsaMH 2027 Marathi Panchang & Muhurat PDF (Free teaser + INR 99 full planner) + WhatsApp Channel.",
-      "queue_slug": null,
+      "queue_slug": "2026/12/31/18-30_guruvar-4-newyear",
       "pre_reminder": null
     },
     {
@@ -1260,7 +1260,7 @@
       "timing_mode": "ritual_fixed",
       "category": "quick",
       "pillar": "tradition_science",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "New Year Special",
       "title": "शुभ २०२७! नव्या वर्षाची सुरुवात या ३ वैदिक व पारंपरिक सवयींनी करा",
       "short_label": "नवीन वर्ष २०२७ संकल्प (07:30)",
@@ -1274,7 +1274,7 @@
       "visuals": "Golden sunrise over Sahyadri, copper Kalash, warm saffron text.",
       "cta": "कमेंटमध्ये 'शुभ २०२७ 🙏' लिहा आणि आपल्या जवळच्यांना पाठवा!",
       "monetization_tie": "2027 Panchang Planner PDF + Morning WhatsApp Sankalp channel.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/01/07-30_new-year-2027-sankalp",
       "pre_reminder": null
     },
     {
@@ -1285,7 +1285,7 @@
       "timing_mode": "flexible_cultural",
       "category": "reminder",
       "pillar": "tithi_upay",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Pre-Video Reminder",
       "title": "उद्या २०२७ ची पहिली सफला एकादशी! कार्यात यशाचा उपाय उद्या सकाळी ७:३० ला",
       "short_label": "Reminder: उद्या सफला एकादशी (20:00)",
@@ -1296,7 +1296,7 @@
       "hook": "उद्या २०२७ वर्षातील पहिली एकादशी — 'सफला एकादशी'! अडलेली कामे पूर्ण होण्यासाठी पूजेची योग्य पद्धत उद्या सकाळी पहा.",
       "angle": "Pre-video reminder building anticipation for tomorrow's Saphala Ekadashi Reel.",
       "visuals": "Tulsi Green & Gold card.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/02/20-00_pre-saphala-ekadashi",
       "pre_reminder": null
     },
     {
@@ -1307,7 +1307,7 @@
       "timing_mode": "ritual_fixed",
       "category": "tentpole",
       "pillar": "tithi_upay",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "First Ekadashi 2027",
       "title": "सफला एकादशी २०२७ — अडलेल्या कामात यशासाठी करा ही विधी!",
       "short_label": "सफला एकादशी (07:30)",
@@ -1321,7 +1321,7 @@
       "visuals": "Tulsi green & warm gold palette + 'यश प्राप्ती विधी' pill.",
       "cta": "कमेंटमध्ये 'ॐ नमो भगवते वासुदेवाय 🙏' लिहा आणि हे व्रत करणाऱ्यांना Share करा!",
       "monetization_tie": "2027 All Ekadashi Dates PDF in bio.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/03/07-30_saphala-ekadashi",
       "pre_reminder": {
         "enabled": true,
         "date": "2027-01-02",
@@ -1378,7 +1378,7 @@
       "timing_mode": "flexible_cultural",
       "category": "quick",
       "pillar": "temple_mystery",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Monday Temple Mystery",
       "title": "त्र्यंबकेश्वर ज्योतिर्लिंगातील ३ पिंडींचे अद्भुत रहस्य तुम्हाला माहिती आहे का?",
       "short_label": "ज्योतिर्लिंग: त्र्यंबकेश्वर (18:30)",
@@ -1392,7 +1392,7 @@
       "visuals": "Brahmagiri misty mountain, Kushavarta Kund & temple architecture + 'ज्योतिर्लिंग रहस्य' pill.",
       "cta": "तुम्ही त्र्यंबकेश्वरला गेला आहात का? कमेंटमध्ये 'हर हर महादेव 🙏' लिहा!",
       "monetization_tie": "Maharashtra Jyotirlinga & Temple Yatra Guide PDF.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/04/18-30_mystery-trimbakeshwar",
       "pre_reminder": null,
       "research": {
         "why_significance": "नाशिक जवळ ब्रह्मगिरीच्या पायथ्याशी असलेले त्र्यंबकेश्वर हे १२ ज्योतिर्लिंगांपैकी एक असून येथे गोदावरी नदीचा उगम होतो.",
@@ -1415,7 +1415,7 @@
       "timing_mode": "ritual_fixed",
       "category": "tentpole",
       "pillar": "tithi_upay",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "High-Reach Upay",
       "title": "भौम प्रदोष व्रत २०२७ — कर्जमुक्ती व संकट निवारणासाठी आजचा खास उपाय!",
       "short_label": "भौम प्रदोष व्रत (07:30)",
@@ -1429,7 +1429,7 @@
       "visuals": "Deep crimson, saffron & Shiva temple diya aesthetics + 'भौम प्रदोष उपाय' pill.",
       "cta": "कमेंटमध्ये 'ॐ नमः शिवाय 🙏' लिहा, Save करा आणि गरजूंना Share करा!",
       "monetization_tie": "2027 Pradosh & Sankashti Printable PDF in bio.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/05/07-30_bhauma-pradosh-jan",
       "pre_reminder": null,
       "research": {
         "why_significance": "त्रयोदशी मंगळवारी आल्यास तिला 'भौम प्रदोष' म्हणतात. शास्त्रात हा दिवस कर्जमुक्ती (ऋणमोचन) आणि आरोग्य लाभासाठी अत्यंत फलदायी मानला जातो.",
