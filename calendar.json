@@ -1646,7 +1646,7 @@
       "timing_mode": "flexible_cultural",
       "category": "quick",
       "pillar": "tradition_science",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Evergreen Science Reel",
       "title": "प्रत्येक पूजेत तांब्याचा कलश, आंब्याची पाने आणि नारळच का ठेवतात?",
       "short_label": "परंपरा विज्ञान: कलश रहस्य (18:30)",
@@ -1660,7 +1660,7 @@
       "visuals": "3D/2D anatomy callout arrows on Kalash components + bold Marathi captions.",
       "cta": "ही माहिती नवीन वाटली असेल तर आत्ताच Save करा व Share करा!",
       "monetization_tie": "Copper Kalash & Puja Kit affiliate link.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/11/18-30_tradition-tambya-kalash",
       "pre_reminder": null
     },
     {
@@ -1671,7 +1671,7 @@
       "timing_mode": "ritual_fixed",
       "category": "quick",
       "pillar": "tithi_upay",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Quick Vrat Reel",
       "title": "पौष विनायक चतुर्थी — दूर्वा अर्पण करताना ही १ चूक करू नका!",
       "short_label": "विनायक चतुर्थी (07:30)",
@@ -1685,7 +1685,7 @@
       "visuals": "Fresh green Durva, Sindoor orange & Ganpati artwork.",
       "cta": "कमेंटमध्ये 'गणपती बाप्पा मोरया 🙏' लिहा आणि बाप्पाच्या भक्तांना Share करा!",
       "monetization_tie": "2027 Chaturthi Calendar PDF in bio.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/12/07-30_pausha-vinayaka-chaturthi",
       "pre_reminder": null
     },
     {
@@ -1696,7 +1696,7 @@
       "timing_mode": "flexible_cultural",
       "category": "quick",
       "pillar": "tradition_science",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Sankranti Prep Reel",
       "title": "संक्रांतीला 'तिळगुळ' का खातात? थंडीतील आयुर्वेदिक रहस्य!",
       "short_label": "तिळगुळाचे आयुर्वेद (12:30)",
@@ -1710,7 +1710,7 @@
       "visuals": "Golden roasted sesame seeds, organic jaggery & handmade Tilgul laddu.",
       "cta": "हा व्हिडिओ Save करा आणि तुमच्या खास मित्रांना आत्ताच पाठवा!",
       "monetization_tie": "Organic Jaggery/Tilgul gift box affiliate.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/13/12-30_tradition-tilgul-pre",
       "pre_reminder": null
     },
     {
@@ -1721,7 +1721,7 @@
       "timing_mode": "flexible_cultural",
       "category": "reminder",
       "pillar": "tithi_upay",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Pre-Video Reminder",
       "title": "उद्या भोगी! हिवाळ्याची खास भाजी व तीळ-भाकरीचे विज्ञान (Reminder)",
       "short_label": "Reminder: उद्या भोगी (20:00)",
@@ -1732,7 +1732,7 @@
       "hook": "न खाई भोगी तो सदा रोगी! उद्या सकाळी ७:३० वाजता पहा भोगीच्या भाजीमागचे आरोग्यशास्त्र!",
       "angle": "Pre-video reminder for Bhogi Reel.",
       "visuals": "Sesame & winter harvest warm terracotta card.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/13/20-00_bhogi-reminder",
       "pre_reminder": null
     },
     {
@@ -1743,7 +1743,7 @@
       "timing_mode": "ritual_fixed",
       "category": "tentpole",
       "pillar": "tithi_upay",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Must-Make Tentpole",
       "title": "भोगी (Bhogi) — हिवाळ्याचा उत्सव व आरोग्यशास्त्र",
       "short_label": "भोगी (07:30)",
@@ -1757,7 +1757,7 @@
       "visuals": "Warm Earthy Terracotta & Sesame Gold.",
       "cta": "तुमच्या घरी आज भोगीची भाजी कशी बनते? कमेंटमध्ये लिहा व Share करा!",
       "monetization_tie": "Sankranti & Bhogi Recipe + Ritual E-Booklet.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/14/07-30_bhogi",
       "pre_reminder": {
         "enabled": true,
         "date": "2027-01-13",
@@ -1788,7 +1788,7 @@
       "timing_mode": "flexible_cultural",
       "category": "reminder",
       "pillar": "tithi_upay",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "Pre-Video Reminder",
       "title": "उद्या मकर संक्रांत २०२७! १४ नाही तर १५ जानेवारीला का? (Reminder)",
       "short_label": "Reminder: उद्या मकर संक्रांत (20:00)",
@@ -1799,7 +1799,7 @@
       "hook": "आज रात्री ९:१४ वाजता सूर्य मकर राशीत प्रवेश करेल — म्हणून उद्या १५ जानेवारीला संक्रांतीचा पुण्यकाळ!",
       "angle": "Eve reminder clarifying the Jan 14 night transition and Jan 15 Punya Kaal.",
       "visuals": "Black & Royal Gold festive teaser card.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/14/20-00_makar-sankranti-reminder",
       "pre_reminder": null
     },
     {
@@ -1810,7 +1810,7 @@
       "timing_mode": "ritual_fixed",
       "category": "tentpole",
       "pillar": "tithi_upay",
-      "status": "planned",
+      "status": "scheduled",
       "priority": "FLAGSHIP VIDEO",
       "title": "मकर संक्रांत २०२७ (Makar Sankranti) — १५ जानेवारी का व सुगड पूजन विधी!",
       "short_label": "मकर संक्रांत २०२७ (07:30)",
@@ -1824,7 +1824,7 @@
       "visuals": "Black & Gold Royal Theme (#1A0B2E + #FFB703), custom yellow/red curiosity cover.",
       "cta": "कमेंटमध्ये 'तिळगुळ घ्या, गोड गोड बोला! 💛' लिहा आणि घरातील सर्वांना Share करा!",
       "monetization_tie": "Links to 12:30 Long-Form YouTube guide + 2027 Panchang PDF + Haldi-Kunku Vaan kit affiliates.",
-      "queue_slug": null,
+      "queue_slug": "2027/01/15/07-30_makar-sankranti-2027",
       "pre_reminder": {
         "enabled": true,
         "date": "2027-01-14",
